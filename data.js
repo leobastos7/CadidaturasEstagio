@@ -405,6 +405,62 @@ window.DADOS = {
    "Currículo Utilizado": "Sugerido: CV_Leonardo_Silva_Equanimus_Estagio_Performance_Processos.pdf",
    "Link da Vaga": "https://azzasfashion.gupy.io/jobs/12937334",
    "_motivo": "não restringe curso e pede análise de dados, report de vendas e algoritmos para automatizar processos (SQL, Power BI e programação ajudam); mas o foco é planejamento comercial do canal de atacado, longe de sistemas."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "AVANTI",
+   "Vaga": "Estágio de configuração e implantação (E-commerce)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (Brasil)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i (oferece a plataforma de saúde Starbem) | VR/VA: Sim (iFood Benefícios) | Wellhub: n/i (oferece TotalPass) | Odonto: n/i | Outros: auxílio home office, day off no mês do aniversário",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "Consultoria de digital commerce com mais de 20 anos e cerca de 150 pessoas; valores declarados: transparência, ética, empatia, comprometimento e paixão; processo seletivo curto (pré-entrevista e RH).",
+   "Currículo Utilizado": "Sugerido: CV_Leonardo_Silva_EDF_Estagio_TI.pdf (destacando a implantação de ERPs na Fluxo In)",
+   "Link da Vaga": "https://avanti.gupy.io/jobs/12969104",
+   "_motivo": "é implantação e configuração de sistemas, como você faz com ERPs na Fluxo In (configuração, cadastro e importação de dados, testes, suporte), não restringe curso e cita HTML/CSS como diferencial; falta experiência com VTEX e e-commerce."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "C&A (C&A Pay)",
+   "Vaga": "Estágio em Políticas de Crédito (C&A Pay)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Remoto, segundo a Gupy (os benefícios citam o escritório de Alphaville, Barueri/SP)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: Sim (titular e dependentes) | VR/VA: Sim (Refeição Flex) | Wellhub: n/i (oferece TotalPass) | Odonto: Sim | Outros: telemedicina e teleterapia, bônus anual, VT ou estacionamento, horário flexível, férias semestrais, day off de aniversário, desconto nas lojas",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "Varejista de moda multinacional com mais de 14 mil pessoas no Brasil; diz ter ambiente leve e informal, com foco em diversidade; processo com etapa de fit cultural.",
+   "Currículo Utilizado": "Sugerido: CV_Leonardo_Silva_Petros_Estagio_Portfolio_TI.pdf",
+   "Link da Vaga": "https://cea.gupy.io/jobs/12989645",
+   "_motivo": "aceita SI explicitamente e pede SQL básico e Power BI (que você tem), além de conformidade com processos, indicadores e melhoria de políticas, que batem com seu interesse em GRC; falta vivência com crédito e produtos financeiros."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Universia Brasil (empresa não informada)",
+   "Vaga": "Vaga de Estágio - Sistemas de Informação - MG2026002005",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Remoto (anúncio da região de Belo Horizonte) — meio período",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Não informados na vaga. Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Anúncio intermediado pela Universia, sem nome da empresa nem informações de cultura.",
+   "Currículo Utilizado": "Sugerido: CV_Leonardo_Silva_Velvet_Estagio_Desenvolvimento.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4497871001/",
+   "_motivo": "a vaga é para SI e inclui levantamento de requisitos, banco de dados, testes e documentação, que batem com o seu perfil; mas não diz a empresa nem se aceita quem mora fora de MG, e também envolve desenvolvimento backend/frontend com Git."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "TuxCare",
+   "Vaga": "C Developer Intern (remote work)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (de qualquer lugar), horário flexível",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: reembolso de seguro médico privado | VR/VA: n/i | Wellhub: n/i (reembolso de academia/esportes e de coworking) | Odonto: n/i | Outros: férias remuneradas, verba para educação",
+   "Chance de ser chamado": "Baixa",
+   "Análise de Cultura": "Empresa internacional de segurança para Linux e software open source; trabalho 100% remoto, com autonomia e uso diário de IA no desenvolvimento.",
+   "Currículo Utilizado": "Sugerido: CV em inglês a partir do CV_Leonardo_Silva_Velvet_Estagio_Desenvolvimento.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4496140133/",
+   "_motivo": "pede C, estruturas de dados, uso de assistentes de IA e inglês B2 ou acima (que você tem); mas exige Linux, linha de comando, shell script e Git, fora do seu perfil, e o trabalho (correção de vulnerabilidades em pacotes Linux) é longe dos seus interesses."
   }
  ],
  "triagem": [
@@ -755,6 +811,54 @@ window.DADOS = {
    "Status": "A candidatar (manual)",
    "Link da Vaga": "https://azzasfashion.gupy.io/jobs/12937334",
    "_motivo": "não restringe curso e pede análise de dados, report de vendas e algoritmos para automatizar processos (SQL, Power BI e programação ajudam); mas o foco é planejamento comercial do canal de atacado, longe de sistemas."
+  },
+  {
+   "Empresa": "AVANTI",
+   "Vaga": "Estágio de configuração e implantação (E-commerce)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (Brasil)",
+   "Prazo": "30/01/2027 (publicada em 01/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "Sugerido: CV_Leonardo_Silva_EDF_Estagio_TI.pdf (destacando a implantação de ERPs na Fluxo In)",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://avanti.gupy.io/jobs/12969104",
+   "_motivo": "é implantação e configuração de sistemas, como você faz com ERPs na Fluxo In (configuração, cadastro e importação de dados, testes, suporte), não restringe curso e cita HTML/CSS como diferencial; falta experiência com VTEX e e-commerce."
+  },
+  {
+   "Empresa": "C&A (C&A Pay)",
+   "Vaga": "Estágio em Políticas de Crédito (C&A Pay)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Remoto, segundo a Gupy (os benefícios citam o escritório de Alphaville, Barueri/SP)",
+   "Prazo": "30/04/2027 (publicada em 04/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "Sugerido: CV_Leonardo_Silva_Petros_Estagio_Portfolio_TI.pdf",
+   "Status": "A candidatar (manual) — Confirmar se aceita quem mora no RJ (benefícios citam o escritório de Alphaville/SP)",
+   "Link da Vaga": "https://cea.gupy.io/jobs/12989645",
+   "_motivo": "aceita SI explicitamente e pede SQL básico e Power BI (que você tem), além de conformidade com processos, indicadores e melhoria de políticas, que batem com seu interesse em GRC; falta vivência com crédito e produtos financeiros."
+  },
+  {
+   "Empresa": "Universia Brasil (empresa não informada)",
+   "Vaga": "Vaga de Estágio - Sistemas de Informação - MG2026002005",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Remoto (anúncio da região de Belo Horizonte) — meio período",
+   "Prazo": "Não informado (publicada em 03/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "Sugerido: CV_Leonardo_Silva_Velvet_Estagio_Desenvolvimento.pdf",
+   "Status": "A candidatar (manual) — Confirmar se aceita quem mora no RJ (o código 'MG' sugere vaga de Minas Gerais)",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4497871001/",
+   "_motivo": "a vaga é para SI e inclui levantamento de requisitos, banco de dados, testes e documentação, que batem com o seu perfil; mas não diz a empresa nem se aceita quem mora fora de MG, e também envolve desenvolvimento backend/frontend com Git."
+  },
+  {
+   "Empresa": "TuxCare",
+   "Vaga": "C Developer Intern (remote work)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (de qualquer lugar), horário flexível",
+   "Prazo": "Não informado (publicada em 04/12)",
+   "Chance (prévia)": "Baixa",
+   "Currículo gerado": "Sugerido: CV em inglês a partir do CV_Leonardo_Silva_Velvet_Estagio_Desenvolvimento.pdf",
+   "Status": "A candidatar (manual) — Vaga em inglês; confirmar se o contrato é de estágio",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4496140133/",
+   "_motivo": "pede C, estruturas de dados, uso de assistentes de IA e inglês B2 ou acima (que você tem); mas exige Linux, linha de comando, shell script e Git, fora do seu perfil, e o trabalho (correção de vulnerabilidades em pacotes Linux) é longe dos seus interesses."
   }
  ]
 };
