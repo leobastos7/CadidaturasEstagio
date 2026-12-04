@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d556b">
+<title>CadidaturasEstágio</title>
+<style>
+:root{--azul:#3d556b;--fundo:#f3f5f7;--card:#fff;--txt:#22282e;--sub:#66737f;--linha:#dde3e8;
+--alta:#1f7a4d;--alta-bg:#e3f4ea;--media:#9a6a00;--media-bg:#fdf1d6;--baixa:#b23b3b;--baixa-bg:#fbe5e5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--txt);font-size:15px;line-height:1.4}
+header{background:var(--azul);color:#fff;padding:16px 16px 12px;padding-top:max(16px,env(safe-area-inset-top))}
+h1{margin:0;font-size:20px}
+.resumo{margin-top:4px;font-size:13px;opacity:.85}
+.barra{position:sticky;top:0;z-index:5;background:var(--fundo);padding:10px 12px 8px;border-bottom:1px solid var(--linha)}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;font-size:16px;background:#fff}
+.grupo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.grupo span{font-size:12px;color:var(--sub);align-self:center;white-space:nowrap;margin-right:2px}
+.chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap;cursor:pointer;color:var(--txt)}
+.chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.chip .n{opacity:.7;margin-left:4px;font-size:12px}
+main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.06);overflow:hidden}
+.topo{display:flex;gap:10px;padding:12px;cursor:pointer;align-items:flex-start}
+.topo .info{flex:1;min-width:0}
+.emp{font-weight:700}
+.vaga{font-size:14px;color:var(--sub);margin-top:1px}
+.meta{font-size:13px;color:var(--sub);margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.Alta{color:var(--alta);background:var(--alta-bg)}.Média{color:var(--media);background:var(--media-bg)}.Baixa{color:var(--baixa);background:var(--baixa-bg)}
+.st{font-size:12px;border-radius:6px;padding:2px 6px;background:#eef0f2;color:var(--sub)}
+.st.ok{background:#e3eefb;color:#2c5f8a}
+.det{display:none;border-top:1px solid var(--linha);padding:10px 12px 12px;font-size:14px}
+.card.aberto .det{display:block}
+.det dt{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.3px;margin-top:8px}
+.det dd{margin:2px 0 0}
+.det a.btn{display:inline-block;margin-top:12px;background:var(--azul);color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-size:14px}
+.vazio{text-align:center;color:var(--sub);padding:40px 0}
+footer{text-align:center;font-size:12px;color:var(--sub);padding-bottom:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CadidaturasEstágio</h1>
+  <div class="resumo" id="resumo"></div>
+</header>
+<div class="barra">
+  <input type="search" id="busca" placeholder="Buscar empresa, vaga, benefício…" aria-label="Buscar">
+  <div class="grupo" id="fChance" role="group" aria-label="Chance de ser chamado"><span>Chance</span></div>
+  <div class="grupo" id="fStatus" role="group" aria-label="Status"><span>Status</span></div>
+</div>
+<main id="lista"></main>
+<footer>Dados gerados da planilha controle_candidaturas_estagio_trainee.xlsx</footer>
+<script src="data.js"></script>
+<script>
+const D = window.DADOS || {candidaturas: [], triagem: []};
+const tri = {};
+D.triagem.forEach(t => { tri[t["Link da Vaga"]] = t; });
+const itens = D.candidaturas.map(c => {
+  const t = tri[c["Link da Vaga"]] || {};
+  const enviada = /^\d{2}\/\d{2}\/\d{4}/.test(c["Data da Candidatura"]);
+  return {...c, chance: c["Chance de ser chamado"], prazo: t["Prazo"] || "", statusTri: t["Status"] || "",
+          enviada, status: enviada ? "Enviada" : "Pendente"};
+});
+const ordem = {Alta: 0, "Média": 1, Baixa: 2};
+itens.sort((a, b) => (a.enviada - b.enviada) || ((ordem[a.chance] ?? 9) - (ordem[b.chance] ?? 9)) || a.Empresa.localeCompare(b.Empresa));
+
+const estado = {chance: "Todas", status: "Todos", busca: ""};
+try { Object.assign(estado, JSON.parse(localStorage.getItem("filtros") || "{}"), {busca: ""}); } catch (e) {}
+
+function chips(el, chave, opcoes) {
+  opcoes.forEach(([valor, n]) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.innerHTML = `${valor}<span class="n">${n}</span>`;
+    b.setAttribute("aria-pressed", estado[chave] === valor);
+    b.onclick = () => {
+      estado[chave] = valor;
+      el.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+      try { localStorage.setItem("filtros", JSON.stringify({chance: estado.chance, status: estado.status})); } catch (e) {}
+      render();
+    };
+    el.appendChild(b);
+  });
+}
+const conta = f => itens.filter(f).length;
+chips(document.getElementById("fChance"), "chance",
+  [["Todas", itens.length], ...["Alta", "Média", "Baixa"].map(v => [v, conta(i => i.chance === v)])]);
+chips(document.getElementById("fStatus"), "status",
+  [["Todos", itens.length], ["Pendente", conta(i => !i.enviada)], ["Enviada", conta(i => i.enviada)]]);
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const campo = (rotulo, v) => v ? `<dt>${rotulo}</dt><dd>${esc(v)}</dd>` : "";
+
+function render() {
+  const q = estado.busca.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+  const vis = itens.filter(i =>
+    (estado.chance === "Todas" || i.chance === estado.chance) &&
+    (estado.status === "Todos" || i.status === estado.status) &&
+    (!q || JSON.stringify(i).toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").includes(q)));
+  document.getElementById("resumo").textContent =
+    `${vis.length} de ${itens.length} vagas · ${conta(i => i.enviada)} enviadas · ${conta(i => !i.enviada)} pendentes`;
+  const lista = document.getElementById("lista");
+  if (!vis.length) { lista.innerHTML = '<div class="vazio">Nenhuma vaga com esses filtros.</div>'; return; }
+  lista.innerHTML = vis.map(i => `
+    <article class="card">
+      <div class="topo" role="button" tabindex="0" aria-expanded="false">
+        <div class="info">
+          <div class="emp">${esc(i.Empresa)}</div>
+          <div class="vaga">${esc(i.Vaga)}</div>
+          <div class="meta">
+            <span class="st ${i.enviada ? "ok" : ""}">${i.enviada ? "Enviada em " + esc(i["Data da Candidatura"]) : "Pendente"}</span>
+            <span>${esc(i["Modelo de Trabalho"])}</span>
+            ${i.prazo ? `<span>Prazo: ${esc(i.prazo)}</span>` : ""}
+          </div>
+        </div>
+        <span class="tag ${esc(i.chance)}">${esc(i.chance)}</span>
+      </div>
+      <dl class="det">
+        ${campo("Por que essa chance", i._motivo)}
+        ${campo("Bolsa / salário", i["Salário / Bolsa-auxílio"])}
+        ${campo("Benefícios", i["Benefícios"])}
+        ${campo("Cultura da empresa", i["Análise de Cultura"])}
+        ${campo("Tipo", i.Tipo)}
+        ${campo("Currículo", i["Currículo Utilizado"])}
+        ${campo("Situação", i.statusTri)}
+        ${i["Link da Vaga"] ? `<a class="btn" href="${esc(i["Link da Vaga"])}" target="_blank" rel="noopener">Abrir vaga</a>` : ""}
+      </dl>
+    </article>`).join("");
+  lista.querySelectorAll(".topo").forEach(t => {
+    const alterna = () => { const c = t.parentElement; c.classList.toggle("aberto"); t.setAttribute("aria-expanded", c.classList.contains("aberto")); };
+    t.onclick = alterna;
+    t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alterna(); } };
+  });
+}
+document.getElementById("busca").oninput = e => { estado.busca = e.target.value; render(); };
+render();
+</script>
+</body>
+</html>
