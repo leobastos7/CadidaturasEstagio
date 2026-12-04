@@ -121,7 +121,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- Linhas de vaga ---------- */
 .tabela{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio-g);box-shadow:var(--sombra);overflow:hidden}
-.cols,.linha-vaga .resumo{display:grid;grid-template-columns:minmax(0,2.4fr) 84px minmax(0,1.3fr) minmax(0,1.1fr) 170px;gap:14px;align-items:center}
+.cols,.linha-vaga .resumo{display:grid;grid-template-columns:minmax(0,2.4fr) 84px minmax(0,1.3fr) minmax(0,1.1fr) 250px;gap:14px;align-items:center}
 .cols{padding:10px 18px;font-size:12px;color:var(--tinta-2);border-bottom:1px solid var(--linha);background:var(--painel-2)}
 .linha-vaga{border-bottom:1px solid var(--linha);view-transition-name:var(--vt)}
 .linha-vaga:last-child{border-bottom:0}
@@ -131,7 +131,11 @@ button{font:inherit;color:inherit}
 .vaga{color:var(--tinta-2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chance{justify-self:start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--cor-bg);color:var(--cor)}
 .modelo,.bolsa{font-size:14px;color:var(--tinta-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.estado{display:flex;justify-content:flex-end}
+.estado{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.cv{border:1px solid var(--linha);background:var(--painel-2);color:var(--tinta);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background .2s,transform .15s}
+.cv:hover{background:var(--marca-suave)}
+.cv:active{transform:scale(.96)}
+.cv[aria-busy="true"]{opacity:.6;cursor:progress}
 .marcar{border:1px solid var(--marca);background:transparent;color:var(--marca);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;
   cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .15s}
 .marcar:hover{background:var(--marca-suave)}
@@ -328,7 +332,8 @@ const itens = D.candidaturas.map((c, idx) => {
   const m = (t["Prazo"] || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
   return {...c, id: c["Link da Vaga"] || ("i" + idx), idx, chance: c["Chance de ser chamado"], prazo: t["Prazo"] || "",
           prazoData: m ? new Date(+m[3], +m[2] - 1, +m[1]) : null, statusTri: t["Status"] || "",
-          naPlanilha: /^\d{2}\/\d{2}\/\d{4}/.test(c["Data da Candidatura"])};
+          naPlanilha: /^\d{2}\/\d{2}\/\d{4}/.test(c["Data da Candidatura"]),
+          cvArq: ((c["Currículo Utilizado"] || t["Currículo gerado"] || "").match(/CV_[\w.-]+?\.pdf/) || [""])[0]};
 });
 let marcas = {};
 try { marcas = JSON.parse(ls.get("enviadas") || "{}"); } catch (e) {}
@@ -488,7 +493,7 @@ function lista() {
         <div class="titulo"><div class="emp">${esc(i.Empresa)}</div><div class="vaga">${esc(i.Vaga)}</div></div>
         <span class="chance ${CLASSE[i.chance] || ""}">${esc(i.chance)}</span>
         <span class="meta"><span class="modelo">${esc(i["Modelo de Trabalho"])}</span><span class="bolsa">${esc(i["Salário / Bolsa-auxílio"])}</span></span>
-        <div class="estado">${i.naPlanilha ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}</span>`
+        <div class="estado">${i.cvArq ? `<button type="button" class="cv so-admin" data-cv="${esc(i.cvArq)}" title="${esc(i.cvArq)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Currículo</button>` : ""}${i.naPlanilha ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}</span>`
           : i.marcada ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}<button type="button" data-desfazer>desfazer</button></span>`
           : `<button type="button" class="marcar" data-marcar>Marcar enviada</button>`}</div>
       </div>
@@ -506,6 +511,8 @@ function lista() {
 document.getElementById("lista").addEventListener("click", e => {
   const art = e.target.closest(".linha-vaga"); if (!art) return;
   if (e.target.closest("[data-marcar],[data-desfazer]")) { e.stopPropagation(); return marcar(art.dataset.id); }
+  const bcv = e.target.closest("[data-cv]");
+  if (bcv) { e.stopPropagation(); return abrirCurriculo(bcv); }
   if (e.target.closest(".resumo")) alternar(art);
 });
 document.getElementById("lista").addEventListener("keydown", e => {
@@ -517,6 +524,29 @@ function alternar(art) {
   aberta ? abertas.add(id) : abertas.delete(id);
   art.classList.toggle("aberta", aberta);
   art.querySelector(".resumo").setAttribute("aria-expanded", aberta);
+}
+
+/* ---------- Currículos (repositório privado, só admin) ---------- */
+const REPO_CV = "leobastos7/CadidaturasEstagio-curriculos";
+async function abrirCurriculo(btn) {
+  if (!token()) return;
+  const arq = btn.dataset.cv;
+  const janela = window.open("", "_blank");
+  btn.setAttribute("aria-busy", "true");
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO_CV}/contents/${encodeURIComponent(arq)}`,
+      {headers: {Accept: "application/vnd.github.raw", Authorization: "Bearer " + token()}, cache: "no-store"});
+    if (r.status === 404) throw new Error(r.headers.get("x-accepted-github-permissions") ? "token sem acesso ao repositório de currículos" : "currículo ainda não foi gerado");
+    if (r.status === 401 || r.status === 403) throw new Error("token sem acesso ao repositório de currículos");
+    if (!r.ok) throw new Error("erro " + r.status);
+    const url = URL.createObjectURL(new Blob([await r.blob()], {type: "application/pdf"}));
+    if (janela) janela.location = url;
+    else { const a = document.createElement("a"); a.href = url; a.download = arq; a.click(); }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) {
+    if (janela) janela.close();
+    setSync("Currículo: " + e.message, "erro");
+  } finally { btn.removeAttribute("aria-busy"); }
 }
 
 /* ---------- Ações ---------- */
