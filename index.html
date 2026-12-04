@@ -204,6 +204,9 @@ dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex
   .detalhe dl{grid-template-columns:1fr;padding:0 16px 16px}
 }
 @media (min-width:821px){.linha-vaga .meta{display:contents}}
+body.visitante .marcar,body.visitante [data-desfazer],body.visitante .cols span:last-child,body.visitante .so-admin{display:none !important}
+@media (min-width:821px){body.visitante .cols,body.visitante .linha-vaga .resumo{grid-template-columns:minmax(0,2.4fr) 84px minmax(0,1.3fr) minmax(0,1.1fr) 150px}}
+.modo{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--marca-suave);color:var(--marca);margin-left:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -220,7 +223,7 @@ dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex
     </div>
     <div class="rodape">
       <div class="sync" data-estado="ocupado"><span class="luz"></span><span class="txt">Sincronizando</span></div>
-      <button class="botao-sec" type="button" data-abrir-token>Token do GitHub</button>
+      <button class="botao-sec" type="button" data-abrir-token data-rotulo-admin>Entrar como admin</button>
       <button class="tema" type="button" data-tema-btn aria-label="Alternar modo noturno"><span>Modo noturno</span><span class="trilho"><span class="bola"></span></span></button>
     </div>
   </aside>
@@ -232,7 +235,7 @@ dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex
         CadidaturasEstágio
       </div>
       <div style="display:flex;gap:8px">
-        <button class="icone" type="button" data-abrir-token aria-label="Token do GitHub" title="Token do GitHub">
+        <button class="icone" type="button" data-abrir-token aria-label="Entrar como admin" title="Entrar como admin">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg>
         </button>
         <button class="icone" type="button" data-tema-btn aria-label="Alternar modo noturno" title="Modo noturno">
@@ -280,11 +283,11 @@ dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex
 </div>
 
 <dialog id="dlgToken">
-  <h2>Token do GitHub</h2>
-  <p>Cole o token fine-grained do repositório CadidaturasEstagio, com permissão Contents: Read and write. Ele fica salvo só neste navegador e permite marcar vagas como enviadas em qualquer aparelho.</p>
+  <h2>Acesso de admin</h2>
+  <p>Cole o token fine-grained do repositório CadidaturasEstagio, com permissão Contents: Read and write. Ele fica salvo só neste navegador. Sem o token, o site abre em modo visitante, só para ver.</p>
   <input type="password" id="tokenIn" placeholder="github_pat_..." autocomplete="off" aria-label="Token">
   <div class="acoes">
-    <button type="button" class="botao-sec" id="tokenRemover">Remover token</button>
+    <button type="button" class="botao-sec" id="tokenRemover">Sair do modo admin</button>
     <button type="button" class="botao-sec" id="tokenFechar">Fechar</button>
     <button type="button" class="primario" id="tokenSalvar">Salvar e sincronizar</button>
   </div>
@@ -377,11 +380,19 @@ async function sincronizar() {
     let {dados} = await lerRemoto();
     const soLocal = Object.keys(marcas).filter(k => !(k in dados));
     if (token() && soLocal.length) dados = await gravarRemoto(d => soLocal.forEach(k => { d[k] = marcas[k]; }));
-    marcas = token() ? dados : {...dados, ...marcas};
+    marcas = dados;
     salvarLocal(); atualizarStatus(); ordenar(); tudo();
-    token() ? setSync("Sincronizado com o GitHub") : setSync("Só leitura: adicione o token", "parado");
+    token() ? setSync("Admin: sincronizado com o GitHub") : setSync("Modo visitante: só visualização", "parado");
   } catch (e) { setSync("Sem conexão com o GitHub", "erro"); }
 }
+
+/* ---------- Modo admin ou visitante ---------- */
+function aplicarModo() {
+  const admin = !!token();
+  document.body.classList.toggle("visitante", !admin);
+  document.querySelectorAll("[data-rotulo-admin]").forEach(b => b.textContent = admin ? "Acesso de admin" : "Entrar como admin");
+}
+aplicarModo();
 
 /* ---------- Estado dos filtros ---------- */
 const estado = {chance: "Todas", status: "Todas", busca: ""};
@@ -518,7 +529,7 @@ function marcar(id) {
   const t = comTransicao(() => { ordenar(); tudo(); });
   const pulsar = () => { const s = document.querySelector(`.linha-vaga[data-id="${CSS.escape(id)}"] .estado > *`); if (s) s.classList.add("pulso"); };
   t && t.finished ? t.finished.then(pulsar) : pulsar();
-  if (!token()) return setSync("Salvo só neste aparelho: adicione o token", "parado");
+  if (!token()) return;
   setSync("Salvando no GitHub", "ocupado");
   gravarRemoto(d => { if (data) d[id] = data; else delete d[id]; })
     .then(d => { marcas = d; salvarLocal(); atualizarStatus(); tudo();
@@ -537,9 +548,9 @@ document.querySelectorAll("[data-abrir-token]").forEach(b => b.onclick = () => d
 document.getElementById("tokenFechar").onclick = () => dlg.close();
 document.getElementById("tokenSalvar").onclick = () => {
   const t = document.getElementById("tokenIn").value.trim(); if (!t) return;
-  ls.set("ghToken", t); document.getElementById("tokenIn").value = ""; dlg.close(); sincronizar();
+  ls.set("ghToken", t); document.getElementById("tokenIn").value = ""; dlg.close(); aplicarModo(); sincronizar();
 };
-document.getElementById("tokenRemover").onclick = () => { ls.set("ghToken", null); dlg.close(); sincronizar(); };
+document.getElementById("tokenRemover").onclick = () => { ls.set("ghToken", null); dlg.close(); aplicarModo(); sincronizar(); };
 
 /* ---------- Início ---------- */
 tudo();
