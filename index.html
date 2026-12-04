@@ -164,6 +164,13 @@ dialog[open]{animation:surgir .35s var(--curva)}
 dialog h2{margin:0 0 6px;font-size:18px}
 dialog p{margin:0 0 14px;color:var(--tinta-2);font-size:14px}
 dialog input{width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;background:var(--painel-2);color:var(--tinta);font:inherit}
+dialog h3{margin:16px 0 4px;font-size:15px}
+dialog .campo-form{display:grid;gap:8px}
+dialog .msg{margin:0;font-size:13px;min-height:1em;color:var(--baixa)}
+dialog .msg.ok{color:var(--alta)}
+dialog .avancado{margin-top:14px;font-size:14px;color:var(--tinta-2)}
+dialog .avancado summary{cursor:pointer;margin-bottom:8px}
+body.visitante [data-vis-admin],body:not(.visitante) [data-vis-visitante]{display:none}
 dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .primario{border:0;background:var(--marca);color:var(--painel);border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
 
@@ -288,12 +295,36 @@ body.visitante .marcar,body.visitante [data-desfazer],body.visitante .cols span:
 
 <dialog id="dlgToken">
   <h2>Acesso de admin</h2>
-  <p>Cole o token fine-grained do repositório CadidaturasEstagio, com permissão Contents: Read and write. Ele fica salvo só neste navegador. Sem o token, o site abre em modo visitante, só para ver.</p>
-  <input type="password" id="tokenIn" placeholder="github_pat_..." autocomplete="off" aria-label="Token">
-  <div class="acoes">
-    <button type="button" class="botao-sec" id="tokenRemover">Sair do modo admin</button>
-    <button type="button" class="botao-sec" id="tokenFechar">Fechar</button>
-    <button type="button" class="primario" id="tokenSalvar">Salvar e sincronizar</button>
+  <div data-vis-visitante>
+    <p>Digite a senha de admin para marcar vagas como enviadas e abrir os currículos neste aparelho.</p>
+    <form id="formSenha" class="campo-form">
+      <input type="password" id="senhaIn" placeholder="Senha de admin" autocomplete="current-password" aria-label="Senha de admin">
+      <p class="msg" id="msgSenha" role="alert"></p>
+      <div class="acoes">
+        <button type="button" class="botao-sec" data-fechar>Fechar</button>
+        <button type="submit" class="primario">Entrar</button>
+      </div>
+    </form>
+    <details class="avancado">
+      <summary>Usar um token do GitHub</summary>
+      <input type="password" id="tokenIn" placeholder="github_pat_..." autocomplete="off" aria-label="Token">
+      <div class="acoes"><button type="button" class="botao-sec" id="tokenSalvar">Entrar com token</button></div>
+    </details>
+  </div>
+  <div data-vis-admin>
+    <p>Você está no modo admin neste aparelho.</p>
+    <form id="formNova" class="campo-form">
+      <h3>Senha padrão para os outros aparelhos</h3>
+      <p>Guarda o token do GitHub criptografado com esta senha. Nos outros aparelhos, basta digitar a mesma senha. Use pelo menos 10 caracteres.</p>
+      <input type="password" id="nova1" placeholder="Nova senha de admin" autocomplete="new-password" aria-label="Nova senha de admin">
+      <input type="password" id="nova2" placeholder="Repita a senha" autocomplete="new-password" aria-label="Repita a senha">
+      <p class="msg" id="msgNova" role="alert"></p>
+      <div class="acoes"><button type="submit" class="primario">Salvar senha padrão</button></div>
+    </form>
+    <div class="acoes">
+      <button type="button" class="botao-sec" id="tokenRemover">Sair do modo admin</button>
+      <button type="button" class="botao-sec" data-fechar>Fechar</button>
+    </div>
   </div>
 </dialog>
 
@@ -572,13 +603,60 @@ document.getElementById("limpar").onclick = () => {
   estado.chance = "Todas"; estado.status = "Todas"; salvarFiltros(); comTransicao(() => tudo());
 };
 
-/* ---------- Token ---------- */
+/* ---------- Acesso de admin: senha padrão que destranca o token ---------- */
+const ARQ_ADMIN = `https://api.github.com/repos/${REPO}/contents/admin.json`;
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const deb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function chave(senha, sal, iter) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt: sal, iterations: iter, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+}
+async function entrarComSenha(senha) {
+  const r = await fetch(ARQ_ADMIN + "?t=" + Date.now(), {headers: {Accept: "application/vnd.github.raw"}, cache: "no-store"});
+  if (r.status === 404) throw new Error("Ainda não existe senha padrão. Entre com o token uma vez e crie a senha.");
+  if (!r.ok) throw new Error("Não foi possível falar com o GitHub (" + r.status + ").");
+  const d = await r.json();
+  try {
+    const k = await chave(senha, deb64(d.sal), d.iter);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: deb64(d.iv)}, k, deb64(d.dado)));
+  } catch (e) { throw new Error("Senha incorreta."); }
+}
+async function salvarSenhaPadrao(senha) {
+  const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+  const k = await chave(senha, sal, iter);
+  const dado = await crypto.subtle.encrypt({name: "AES-GCM", iv}, k, new TextEncoder().encode(token()));
+  const conteudo = JSON.stringify({v: 1, iter, sal: b64(sal), iv: b64(iv), dado: b64(dado)}, null, 1) + "\n";
+  const h = {Accept: "application/vnd.github+json", Authorization: "Bearer " + token()};
+  const atual = await fetch(ARQ_ADMIN + "?t=" + Date.now(), {headers: h, cache: "no-store"});
+  const corpo = {message: "Atualiza senha padrão de admin (token criptografado)", content: b64enc(conteudo)};
+  if (atual.ok) corpo.sha = (await atual.json()).sha;
+  const r = await fetch(ARQ_ADMIN, {method: "PUT", headers: {...h, "Content-Type": "application/json"}, body: JSON.stringify(corpo)});
+  if (!r.ok) throw new Error("O GitHub recusou a gravação (" + r.status + ").");
+}
 const dlg = document.getElementById("dlgToken");
-document.querySelectorAll("[data-abrir-token]").forEach(b => b.onclick = () => dlg.showModal());
-document.getElementById("tokenFechar").onclick = () => dlg.close();
+const msg = (id, t, ok) => { const m = document.getElementById(id); m.textContent = t; m.classList.toggle("ok", !!ok); };
+document.querySelectorAll("[data-abrir-token]").forEach(b => b.onclick = () => { msg("msgSenha", ""); msg("msgNova", ""); dlg.showModal(); });
+dlg.querySelectorAll("[data-fechar]").forEach(b => b.onclick = () => dlg.close());
+const virarAdmin = t => { ls.set("ghToken", t); dlg.close(); aplicarModo(); sincronizar(); };
+document.getElementById("formSenha").onsubmit = async e => {
+  e.preventDefault();
+  const campo = document.getElementById("senhaIn"); if (!campo.value) return;
+  msg("msgSenha", "Verificando…", true);
+  try { const t = await entrarComSenha(campo.value); campo.value = ""; msg("msgSenha", ""); virarAdmin(t); }
+  catch (err) { msg("msgSenha", err.message); }
+};
 document.getElementById("tokenSalvar").onclick = () => {
-  const t = document.getElementById("tokenIn").value.trim(); if (!t) return;
-  ls.set("ghToken", t); document.getElementById("tokenIn").value = ""; dlg.close(); aplicarModo(); sincronizar();
+  const c = document.getElementById("tokenIn"), t = c.value.trim(); if (!t) return;
+  c.value = ""; virarAdmin(t);
+};
+document.getElementById("formNova").onsubmit = async e => {
+  e.preventDefault();
+  const a = document.getElementById("nova1"), b = document.getElementById("nova2");
+  if (a.value.length < 10) return msg("msgNova", "Use pelo menos 10 caracteres.");
+  if (a.value !== b.value) return msg("msgNova", "As senhas não são iguais.");
+  msg("msgNova", "Salvando…", true);
+  try { await salvarSenhaPadrao(a.value); a.value = b.value = ""; msg("msgNova", "Senha padrão salva. Use-a para entrar nos outros aparelhos.", true); }
+  catch (err) { msg("msgNova", err.message); }
 };
 document.getElementById("tokenRemover").onclick = () => { ls.set("ghToken", null); dlg.close(); aplicarModo(); sincronizar(); };
 
