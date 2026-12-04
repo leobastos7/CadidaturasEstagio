@@ -31,6 +31,9 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .Alta{color:var(--alta);background:var(--alta-bg)}.Média{color:var(--media);background:var(--media-bg)}.Baixa{color:var(--baixa);background:var(--baixa-bg)}
 .st{font-size:12px;border-radius:6px;padding:2px 6px;background:#eef0f2;color:var(--sub)}
 .st.ok{background:#e3eefb;color:#2c5f8a}
+.acao{border:1px solid var(--azul);background:#fff;color:var(--azul);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;margin-top:6px}
+.acao.feito{background:#e3eefb;border-color:#e3eefb;color:#2c5f8a}
+.lado{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .det{display:none;border-top:1px solid var(--linha);padding:10px 12px 12px;font-size:14px}
 .card.aberto .det{display:block}
 .det dt{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.3px;margin-top:8px}
@@ -51,18 +54,30 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding-bottom:24px}
   <div class="grupo" id="fStatus" role="group" aria-label="Status"><span>Status</span></div>
 </div>
 <main id="lista"></main>
-<footer>Dados gerados da planilha controle_candidaturas_estagio_trainee.xlsx</footer>
+<footer>Dados da planilha controle_candidaturas_estagio_trainee.xlsx. O botão "Marcar enviada" fica salvo só neste aparelho e navegador.</footer>
 <script src="data.js"></script>
 <script>
 const D = window.DADOS || {candidaturas: [], triagem: []};
 const tri = {};
 D.triagem.forEach(t => { tri[t["Link da Vaga"]] = t; });
-const itens = D.candidaturas.map(c => {
+let marcas = {};
+try { marcas = JSON.parse(localStorage.getItem("enviadas") || "{}"); } catch (e) {}
+const salvarMarcas = () => { try { localStorage.setItem("enviadas", JSON.stringify(marcas)); } catch (e) {} };
+const itens = D.candidaturas.map((c, idx) => {
   const t = tri[c["Link da Vaga"]] || {};
-  const enviada = /^\d{2}\/\d{2}\/\d{4}/.test(c["Data da Candidatura"]);
-  return {...c, chance: c["Chance de ser chamado"], prazo: t["Prazo"] || "", statusTri: t["Status"] || "",
-          enviada, status: enviada ? "Enviada" : "Pendente"};
+  const naPlanilha = /^\d{2}\/\d{2}\/\d{4}/.test(c["Data da Candidatura"]);
+  return {...c, id: c["Link da Vaga"] || ("i" + idx), chance: c["Chance de ser chamado"], prazo: t["Prazo"] || "",
+          statusTri: t["Status"] || "", naPlanilha};
 });
+function atualizarStatus() {
+  itens.forEach(i => {
+    i.marcada = !i.naPlanilha && !!marcas[i.id];
+    i.enviada = i.naPlanilha || i.marcada;
+    i.dataEnvio = i.naPlanilha ? i["Data da Candidatura"] : (marcas[i.id] || "");
+    i.status = i.enviada ? "Enviada" : "Pendente";
+  });
+}
+atualizarStatus();
 const ordem = {Alta: 0, "Média": 1, Baixa: 2};
 itens.sort((a, b) => (a.enviada - b.enviada) || ((ordem[a.chance] ?? 9) - (ordem[b.chance] ?? 9)) || a.Empresa.localeCompare(b.Empresa));
 
@@ -85,10 +100,14 @@ function chips(el, chave, opcoes) {
   });
 }
 const conta = f => itens.filter(f).length;
-chips(document.getElementById("fChance"), "chance",
-  [["Todas", itens.length], ...["Alta", "Média", "Baixa"].map(v => [v, conta(i => i.chance === v)])]);
-chips(document.getElementById("fStatus"), "status",
-  [["Todos", itens.length], ["Pendente", conta(i => !i.enviada)], ["Enviada", conta(i => i.enviada)]]);
+function montarChips() {
+  const fc = document.getElementById("fChance"), fs = document.getElementById("fStatus");
+  fc.querySelectorAll(".chip").forEach(x => x.remove()); fs.querySelectorAll(".chip").forEach(x => x.remove());
+  chips(fc, "chance", [["Todas", itens.length], ...["Alta", "Média", "Baixa"].map(v => [v, conta(i => i.chance === v)])]);
+  chips(fs, "status", [["Todos", itens.length], ["Pendente", conta(i => !i.enviada)], ["Enviada", conta(i => i.enviada)]]);
+}
+montarChips();
+const hoje = () => new Date().toLocaleDateString("pt-BR");
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const campo = (rotulo, v) => v ? `<dt>${rotulo}</dt><dd>${esc(v)}</dd>` : "";
@@ -110,12 +129,15 @@ function render() {
           <div class="emp">${esc(i.Empresa)}</div>
           <div class="vaga">${esc(i.Vaga)}</div>
           <div class="meta">
-            <span class="st ${i.enviada ? "ok" : ""}">${i.enviada ? "Enviada em " + esc(i["Data da Candidatura"]) : "Pendente"}</span>
+            <span class="st ${i.enviada ? "ok" : ""}">${i.enviada ? "Enviada em " + esc(i.dataEnvio) : "Pendente"}</span>
             <span>${esc(i["Modelo de Trabalho"])}</span>
             ${i.prazo ? `<span>Prazo: ${esc(i.prazo)}</span>` : ""}
           </div>
         </div>
-        <span class="tag ${esc(i.chance)}">${esc(i.chance)}</span>
+        <div class="lado">
+          <span class="tag ${esc(i.chance)}">${esc(i.chance)}</span>
+          ${i.naPlanilha ? "" : `<button type="button" class="acao ${i.marcada ? "feito" : ""}" data-id="${esc(i.id)}">${i.marcada ? "✓ Enviada · desfazer" : "Marcar enviada"}</button>`}
+        </div>
       </div>
       <dl class="det">
         ${campo("Por que essa chance", i._motivo)}
@@ -128,6 +150,14 @@ function render() {
         ${i["Link da Vaga"] ? `<a class="btn" href="${esc(i["Link da Vaga"])}" target="_blank" rel="noopener">Abrir vaga</a>` : ""}
       </dl>
     </article>`).join("");
+  lista.querySelectorAll(".acao").forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation();
+      const id = b.dataset.id;
+      if (marcas[id]) { delete marcas[id]; } else { marcas[id] = hoje(); }
+      salvarMarcas(); atualizarStatus(); montarChips(); render();
+    };
+  });
   lista.querySelectorAll(".topo").forEach(t => {
     const alterna = () => { const c = t.parentElement; c.classList.toggle("aberto"); t.setAttribute("aria-expanded", c.classList.contains("aberto")); };
     t.onclick = alterna;
