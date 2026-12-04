@@ -20,6 +20,15 @@ input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--linha);bo
 .chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap;cursor:pointer;color:var(--txt)}
 .chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
 .chip .n{opacity:.7;margin-left:4px;font-size:12px}
+.sync{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12px;opacity:.95}
+.sync button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer}
+.painel{display:none;background:#fff;border-bottom:1px solid var(--linha);padding:12px}
+.painel.aberto{display:block}
+.painel p{margin:0 0 8px;font-size:13px;color:var(--sub)}
+.painel input{width:100%;padding:9px 10px;border:1px solid var(--linha);border-radius:8px;font-size:15px}
+.painel .linha{display:flex;gap:8px;margin-top:8px}
+.painel button{border:0;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;background:var(--azul);color:#fff}
+.painel button.sec{background:#eef0f2;color:var(--txt)}
 main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .card{background:var(--card);border-radius:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.06);overflow:hidden}
 .topo{display:flex;gap:10px;padding:12px;cursor:pointer;align-items:flex-start}
@@ -47,22 +56,68 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding-bottom:24px}
 <header>
   <h1>CadidaturasEstágio</h1>
   <div class="resumo" id="resumo"></div>
+  <div class="sync"><span id="syncTxt">Sincronização desligada</span><button type="button" id="syncBtn">Configurar</button></div>
 </header>
+<div class="painel" id="painel">
+  <p>Cole o token do GitHub (fine-grained, só para o repositório CadidaturasEstagio, permissão <b>Contents: Read and write</b>). Ele fica salvo só neste navegador.</p>
+  <input type="password" id="tokenIn" placeholder="github_pat_..." autocomplete="off">
+  <div class="linha"><button type="button" id="tokenSalvar">Salvar e sincronizar</button><button type="button" class="sec" id="tokenRemover">Remover token</button></div>
+</div>
 <div class="barra">
   <input type="search" id="busca" placeholder="Buscar empresa, vaga, benefício…" aria-label="Buscar">
   <div class="grupo" id="fChance" role="group" aria-label="Chance de ser chamado"><span>Chance</span></div>
   <div class="grupo" id="fStatus" role="group" aria-label="Status"><span>Status</span></div>
 </div>
 <main id="lista"></main>
-<footer>Dados da planilha controle_candidaturas_estagio_trainee.xlsx. O botão "Marcar enviada" fica salvo só neste aparelho e navegador.</footer>
+<footer>Dados da planilha controle_candidaturas_estagio_trainee.xlsx. As marcações de "Marcar enviada" ficam no arquivo enviadas.json do repositório.</footer>
 <script src="data.js"></script>
 <script>
 const D = window.DADOS || {candidaturas: [], triagem: []};
 const tri = {};
 D.triagem.forEach(t => { tri[t["Link da Vaga"]] = t; });
+const REPO = "leobastos7/CadidaturasEstagio", ARQ = "enviadas.json";
+const API = `https://api.github.com/repos/${REPO}/contents/${ARQ}`;
+const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+            set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }};
 let marcas = {};
-try { marcas = JSON.parse(localStorage.getItem("enviadas") || "{}"); } catch (e) {}
-const salvarMarcas = () => { try { localStorage.setItem("enviadas", JSON.stringify(marcas)); } catch (e) {} };
+try { marcas = JSON.parse(ls.get("enviadas") || "{}"); } catch (e) {}
+const salvarLocal = () => ls.set("enviadas", JSON.stringify(marcas));
+const token = () => ls.get("ghToken");
+const b64enc = t => btoa(unescape(encodeURIComponent(t)));
+const b64dec = t => decodeURIComponent(escape(atob(t.replace(/\n/g, ""))));
+function setSync(txt) { document.getElementById("syncTxt").textContent = txt; }
+async function lerRemoto() {
+  const h = {Accept: "application/vnd.github+json"};
+  if (token()) h.Authorization = "Bearer " + token();
+  const r = await fetch(API + "?t=" + Date.now(), {headers: h, cache: "no-store"});
+  if (r.status === 404) return {dados: {}, sha: null};
+  if (!r.ok) throw new Error("leitura " + r.status);
+  const j = await r.json();
+  return {dados: JSON.parse(b64dec(j.content) || "{}"), sha: j.sha};
+}
+async function gravarRemoto(alterar, tentativa = 0) {
+  const {dados, sha} = await lerRemoto();
+  alterar(dados);
+  const corpo = {message: "Atualiza vagas enviadas (pelo site)", content: b64enc(JSON.stringify(dados, null, 1) + "\n")};
+  if (sha) corpo.sha = sha;
+  const r = await fetch(API, {method: "PUT", headers: {Accept: "application/vnd.github+json", Authorization: "Bearer " + token(),
+    "Content-Type": "application/json"}, body: JSON.stringify(corpo)});
+  if ((r.status === 409 || r.status === 422) && tentativa < 2) return gravarRemoto(alterar, tentativa + 1);
+  if (r.status === 401 || r.status === 403) throw new Error("token sem permissão (" + r.status + ")");
+  if (!r.ok) throw new Error("gravação " + r.status);
+  return dados;
+}
+async function sincronizar() {
+  try {
+    setSync("Sincronizando…");
+    let {dados} = await lerRemoto();
+    const soLocal = Object.keys(marcas).filter(k => !(k in dados));
+    if (token() && soLocal.length) dados = await gravarRemoto(d => soLocal.forEach(k => { d[k] = marcas[k]; }));
+    marcas = token() ? dados : {...dados, ...marcas};
+    salvarLocal(); atualizarStatus(); montarChips(); render();
+    setSync(token() ? "Sincronizado com o GitHub" : "Só leitura: configure o token para salvar");
+  } catch (e) { setSync("Sem conexão com o GitHub (" + e.message + ")"); }
+}
 const itens = D.candidaturas.map((c, idx) => {
   const t = tri[c["Link da Vaga"]] || {};
   const naPlanilha = /^\d{2}\/\d{2}\/\d{4}/.test(c["Data da Candidatura"]);
@@ -154,8 +209,14 @@ function render() {
     b.onclick = e => {
       e.stopPropagation();
       const id = b.dataset.id;
-      if (marcas[id]) { delete marcas[id]; } else { marcas[id] = hoje(); }
-      salvarMarcas(); atualizarStatus(); montarChips(); render();
+      const data = marcas[id] ? null : hoje();
+      if (data) marcas[id] = data; else delete marcas[id];
+      salvarLocal(); atualizarStatus(); montarChips(); render();
+      if (!token()) { setSync("Salvo só neste aparelho: configure o token"); return; }
+      setSync("Salvando…");
+      gravarRemoto(d => { if (data) d[id] = data; else delete d[id]; })
+        .then(d => { marcas = d; salvarLocal(); atualizarStatus(); montarChips(); render(); setSync("Salvo no GitHub às " + new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})); })
+        .catch(e => setSync("Erro ao salvar: " + e.message));
     };
   });
   lista.querySelectorAll(".topo").forEach(t => {
@@ -166,6 +227,20 @@ function render() {
 }
 document.getElementById("busca").oninput = e => { estado.busca = e.target.value; render(); };
 render();
+const painel = document.getElementById("painel");
+document.getElementById("syncBtn").onclick = () => painel.classList.toggle("aberto");
+document.getElementById("tokenSalvar").onclick = () => {
+  const t = document.getElementById("tokenIn").value.trim();
+  if (!t) return;
+  ls.set("ghToken", t); document.getElementById("tokenIn").value = ""; painel.classList.remove("aberto");
+  document.getElementById("syncBtn").textContent = "Token"; sincronizar();
+};
+document.getElementById("tokenRemover").onclick = () => {
+  ls.set("ghToken", null); painel.classList.remove("aberto"); document.getElementById("syncBtn").textContent = "Configurar"; sincronizar();
+};
+if (token()) document.getElementById("syncBtn").textContent = "Token";
+sincronizar();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sincronizar(); });
 </script>
 </body>
 </html>
