@@ -461,6 +461,76 @@ window.DADOS = {
    "Currículo Utilizado": "Sugerido: CV em inglês a partir do CV_Leonardo_Silva_Velvet_Estagio_Desenvolvimento.pdf",
    "Link da Vaga": "https://www.linkedin.com/jobs/view/4496140133/",
    "_motivo": "pede C, estruturas de dados, uso de assistentes de IA e inglês B2 ou acima (que você tem); mas exige Linux, linha de comando, shell script e Git, fora do seu perfil, e o trabalho (correção de vulnerabilidades em pacotes Linux) é longe dos seus interesses."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Nola",
+   "Vaga": "Estagiário de Suporte (CS)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (Remote First)",
+   "Salário / Bolsa-auxílio": "R$ 1.500 + R$ 700/mês no cartão Caju (bonificação flexível)",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: cartão Caju de R$ 700/mês (uso livre) | Wellhub: não (oferece Totalpass) | Odonto: n/i | Outros: reembolso de até R$ 200/mês em ferramentas de IA, day off no aniversário, 30 dias de folga remunerada por ano",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "Software de gestão para restaurantes; empresa remote first (trabalho de qualquer lugar), com 30 dias de folga remunerada por ano e reembolso de ferramentas de IA, segundo a vaga.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Nola_Estagio_Suporte_CS.pdf",
+   "Link da Vaga": "https://nola.gupy.io/jobs/12994798",
+   "_motivo": "Você já faz suporte e treinamento de usuários de ERP e usa IA no dia a dia, o que bate com chamados, materiais de apoio e treinamentos; a vaga exige disponibilidade nos fins de semana e cita Excel, que não está no seu currículo."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Consultoria de Procurement, Supply Chain e Logística (nome não divulgado — anúncio no RioVagas)",
+   "Vaga": "Estágio em TI / PMO (Ciência da Computação, Eng. de Produção, Eng. da Computação ou Sistemas de Informação)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (vaga divulgada no RJ) — seg. a sex., 9h30 às 16h30",
+   "Salário / Bolsa-auxílio": "R$ 2.200",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "Consultoria especializada em Procurement, Supply Chain e Logística; a vaga valoriza IA e automação no dia a dia do PMO. Empresa não identificada no anúncio.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Consultoria_Procurement_Estagio_PMO_TI.pdf",
+   "Link da Vaga": "https://riovagas.com.br/riovagas/estagio-em-engde-producao-banco-de-dados-ou-ti-consultoria-r-2-20000-home-office/",
+   "_motivo": "Sistemas de Informação está entre os cursos aceitos, você está no 5º período (pede do 3º ao 6º) e tem inglês avançado; apoio ao PMO, mapeamento de processos, documentação e testes de ferramentas de IA batem com o que você faz na Fluxo In. Falta Excel, que a vaga cita como desejável."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "FSB Holding",
+   "Vaga": "Programa de Estágio Start 2027 — Tecnologia, Inovação, Dados & IA",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Rio de Janeiro) — 6h/dia",
+   "Salário / Bolsa-auxílio": "R$ 2.000",
+   "Benefícios": "Plano de Saúde: Sim | VR/VA: VR Sim | Wellhub: Sim | Odonto: Sim | Outros: vale-transporte, seguro de vida, clube de parcerias",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Ecossistema de gestão de reputação e comunicação (o maior da América Latina, segundo a empresa); programa de 12 meses com projetos reais e contato com lideranças, início previsto em abril/2027.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_FSB_Holding_Estagio_Start_2027_Tecnologia.pdf",
+   "Link da Vaga": "https://www.ciadeestagios.com.br/vagas/fsbholding/",
+   "_motivo": "Sua formatura (jul/2028) está dentro da janela pedida (jul/2028 a jul/2029) e há frente de Tecnologia, Dados e IA no RJ, mas a lista de cursos de tecnologia cita Ciência da Computação, Eng. de Software e ADS, sem Sistemas de Informação: confirme no formulário de inscrição."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Chai School",
+   "Vaga": "Estagiário de Tecnologia Educacional",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Barra da Tijuca – RJ)",
+   "Salário / Bolsa-auxílio": "R$ 1.300",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: refeição na escola | Wellhub: n/i | Odonto: n/i | Outros: auxílio-transporte",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Escola judaica bilíngue nova na Barra da Tijuca, com proposta de excelência acadêmica e inovação; trabalho próximo de professores e crianças.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Chai_School_Estagio_Tecnologia_Educacional.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4496461433/",
+   "_motivo": "Aceita graduação em Tecnologia e fica na Barra, perto de Jacarepaguá; você tem programação e o projeto de extensão com professores, mas a vaga é focada em laboratório maker (impressão 3D, corte a laser, robótica), que não está no seu perfil."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Colégio em Laranjeiras (nome não divulgado — anúncio no RioVagas)",
+   "Vaga": "Estágio em Tecnologia da Informação (TI)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Laranjeiras – RJ) — seg. a sex., 11h às 17h30",
+   "Salário / Bolsa-auxílio": "R$ 1.000",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: vale-transporte",
+   "Chance de ser chamado": "Baixa",
+   "Análise de Cultura": "Colégio particular em Laranjeiras; atendimento à equipe pedagógica e às crianças. Escola não identificada no anúncio.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Colegio_Laranjeiras_Estagio_TI.pdf",
+   "Link da Vaga": "https://riovagas.com.br/riovagas/estagio-em-tecnologia-da-informacao-ti-colegio-r-1-00000-laranjeiras/",
+   "_motivo": "Aceita TI a partir do 4º período e você tem base em redes, mas o foco é suporte técnico e manutenção de equipamentos, pede Pacote Office intermediário/avançado (não está no seu currículo) e prefere quem mora perto de Laranjeiras."
   }
  ],
  "triagem": [
@@ -859,6 +929,66 @@ window.DADOS = {
    "Status": "A candidatar (manual) — Vaga em inglês; confirmar se o contrato é de estágio",
    "Link da Vaga": "https://www.linkedin.com/jobs/view/4496140133/",
    "_motivo": "pede C, estruturas de dados, uso de assistentes de IA e inglês B2 ou acima (que você tem); mas exige Linux, linha de comando, shell script e Git, fora do seu perfil, e o trabalho (correção de vulnerabilidades em pacotes Linux) é longe dos seus interesses."
+  },
+  {
+   "Empresa": "Nola",
+   "Vaga": "Estagiário de Suporte (CS)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (Remote First)",
+   "Prazo": "18/12/2026 (publicada em 07/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "CV_Leonardo_Silva_Nola_Estagio_Suporte_CS.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://nola.gupy.io/jobs/12994798",
+   "_motivo": "Você já faz suporte e treinamento de usuários de ERP e usa IA no dia a dia, o que bate com chamados, materiais de apoio e treinamentos; a vaga exige disponibilidade nos fins de semana e cita Excel, que não está no seu currículo."
+  },
+  {
+   "Empresa": "Consultoria de Procurement, Supply Chain e Logística (nome não divulgado — anúncio no RioVagas)",
+   "Vaga": "Estágio em TI / PMO (Ciência da Computação, Eng. de Produção, Eng. da Computação ou Sistemas de Informação)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (vaga divulgada no RJ) — seg. a sex., 9h30 às 16h30",
+   "Prazo": "Não informado (publicada em 07/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "CV_Leonardo_Silva_Consultoria_Procurement_Estagio_PMO_TI.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://riovagas.com.br/riovagas/estagio-em-engde-producao-banco-de-dados-ou-ti-consultoria-r-2-20000-home-office/",
+   "_motivo": "Sistemas de Informação está entre os cursos aceitos, você está no 5º período (pede do 3º ao 6º) e tem inglês avançado; apoio ao PMO, mapeamento de processos, documentação e testes de ferramentas de IA batem com o que você faz na Fluxo In. Falta Excel, que a vaga cita como desejável."
+  },
+  {
+   "Empresa": "FSB Holding",
+   "Vaga": "Programa de Estágio Start 2027 — Tecnologia, Inovação, Dados & IA",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Rio de Janeiro) — 6h/dia",
+   "Prazo": "18/12/2026 (início previsto em abril/2027)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_FSB_Holding_Estagio_Start_2027_Tecnologia.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://www.ciadeestagios.com.br/vagas/fsbholding/",
+   "_motivo": "Sua formatura (jul/2028) está dentro da janela pedida (jul/2028 a jul/2029) e há frente de Tecnologia, Dados e IA no RJ, mas a lista de cursos de tecnologia cita Ciência da Computação, Eng. de Software e ADS, sem Sistemas de Informação: confirme no formulário de inscrição."
+  },
+  {
+   "Empresa": "Chai School",
+   "Vaga": "Estagiário de Tecnologia Educacional",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Barra da Tijuca – RJ)",
+   "Prazo": "Não informado (publicada em 07/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_Chai_School_Estagio_Tecnologia_Educacional.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4496461433/",
+   "_motivo": "Aceita graduação em Tecnologia e fica na Barra, perto de Jacarepaguá; você tem programação e o projeto de extensão com professores, mas a vaga é focada em laboratório maker (impressão 3D, corte a laser, robótica), que não está no seu perfil."
+  },
+  {
+   "Empresa": "Colégio em Laranjeiras (nome não divulgado — anúncio no RioVagas)",
+   "Vaga": "Estágio em Tecnologia da Informação (TI)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Laranjeiras – RJ) — seg. a sex., 11h às 17h30",
+   "Prazo": "Não informado (publicada em 01/12)",
+   "Chance (prévia)": "Baixa",
+   "Currículo gerado": "CV_Leonardo_Silva_Colegio_Laranjeiras_Estagio_TI.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://riovagas.com.br/riovagas/estagio-em-tecnologia-da-informacao-ti-colegio-r-1-00000-laranjeiras/",
+   "_motivo": "Aceita TI a partir do 4º período e você tem base em redes, mas o foco é suporte técnico e manutenção de equipamentos, pede Pacote Office intermediário/avançado (não está no seu currículo) e prefere quem mora perto de Laranjeiras."
   }
  ]
 };
