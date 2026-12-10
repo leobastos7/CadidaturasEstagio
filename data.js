@@ -531,6 +531,62 @@ window.DADOS = {
    "Currículo Utilizado": "CV_Leonardo_Silva_Colegio_Laranjeiras_Estagio_TI.pdf",
    "Link da Vaga": "https://riovagas.com.br/riovagas/estagio-em-tecnologia-da-informacao-ti-colegio-r-1-00000-laranjeiras/",
    "_motivo": "Aceita TI a partir do 4º período e você tem base em redes, mas o foco é suporte técnico e manutenção de equipamentos, pede Pacote Office intermediário/avançado (não está no seu currículo) e prefere quem mora perto de Laranjeiras."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "V360",
+   "Vaga": "Funcional de Sistemas - Estágio",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (encontros presenciais pontuais no RJ) — 30h semanais, 6h/dia com horário flexível entre 8h e 18h",
+   "Salário / Bolsa-auxílio": "R$ 2.300 (30h semanais)",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: não (oferece TotalPass) | Odonto: n/i | Outros: auxílio home office de R$ 300/mês, bônus anual por desempenho (até 3 bolsas), day off de aniversário, seguro de vida, horário flexível, mentoria e plano de carreira",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "Segundo a vaga, cultura de mão na massa, autonomia, colaboração e crescimento rápido, com foco em 'sentimento de dono'; processo com entrevista por WhatsApp, dinâmica em grupo e teste de integridade. Plataforma de IA para pagamentos a fornecedores (201-500 funcionários).",
+   "Currículo Utilizado": "CV_Leonardo_Silva_V360_Estagio_Funcional_Sistemas.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4499710046/",
+   "_motivo": "SI está entre os cursos aceitos, a janela de 1,5 a 2 anos para formar bate com jul/2028 e o trabalho é de analista funcional dos processos Req to Pay (compras e pagamento a fornecedores), muito parecido com o que você já faz na implantação de ERPs; SQL e gestão de projetos são diferenciais que você tem; o ponto fraco é pedir scripts e pequenas personalizações além do básico de programação."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Bahia Asset Management",
+   "Vaga": "Estágio em Ciência de Dados",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Rio de Janeiro)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Gestora de recursos em formato de partnership que diz ter 'DNA de pesquisa', equipes técnicas fortes e alto nível de governança corporativa (51-200 funcionários).",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Bahia_Asset_Estagio_Ciencia_Dados.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4499035858/",
+   "_motivo": "SI está entre os cursos aceitos, a formatura a partir de 2028.01 bate com jul/2028 e o inglês avançado exigido você tem, além de SQL e modelagem de dados; faltam R, Python e webscraping (diferenciais) e interesse comprovado em mercado de capitais, e a vaga já tem mais de 100 cliques."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Preditiva Inteligência Artificial",
+   "Vaga": "Estágio em Desenvolvimento Back-end (Python & AI Agents)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Baixa",
+   "Análise de Cultura": "Startup de IA para operações de saúde (11-50 funcionários), 100% remota, que valoriza o uso de agentes de IA (Claude Code, Cursor, Codex) no desenvolvimento, autonomia e aprendizado com profissionais experientes.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Preditiva_Estagio_Desenvolvimento_Backend.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4496836195/",
+   "_motivo": "Aceita SI, é remota e o grande diferencial é já usar agentes de IA para programar, como você fez com o Claude no jogo do Roblox; mas a vaga pede Python, FastAPI, PostgreSQL e Docker, e o anunciante exige mais de 1 ano de experiência com Python, que você não tem."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Genial Investimentos (Genial Solar)",
+   "Vaga": "Estágio em Data Analytics & FP&A - Genial Solar",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Praia de Botafogo, Rio de Janeiro)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: Sim (SulAmérica, com coparticipação) | VR/VA: VR (Alelo) | Wellhub: Sim (TotalPass e Wellhub) | Odonto: Sim (Omint) | Outros: seguro de vida (Mapfre), Conexa Saúde, auxílio creche/babá, licença maternidade/paternidade estendida, PPR",
+   "Chance de ser chamado": "Baixa",
+   "Análise de Cultura": "A vaga descreve valores de excelência, inovação, transparência e 'mão na massa', em uma empresa do mercado financeiro que se diz 'digital, mas humana'; o estágio interage com todas as áreas da Genial Solar e reporta à Diretoria e ao Conselho.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Genial_Estagio_Data_Analytics_FPA.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4499273738/",
+   "_motivo": "Aceita Ciência da Computação e áreas correlatas e valoriza dashboards, dados e agentes de IA, onde você tem Power BI, SQL e uso de IA; mas exige Excel avançado e VBA (com teste) e noções de FP&A e finanças corporativas, que você não tem, e Python é diferencial."
   }
  ],
  "triagem": [
@@ -989,6 +1045,54 @@ window.DADOS = {
    "Status": "A candidatar (manual)",
    "Link da Vaga": "https://riovagas.com.br/riovagas/estagio-em-tecnologia-da-informacao-ti-colegio-r-1-00000-laranjeiras/",
    "_motivo": "Aceita TI a partir do 4º período e você tem base em redes, mas o foco é suporte técnico e manutenção de equipamentos, pede Pacote Office intermediário/avançado (não está no seu currículo) e prefere quem mora perto de Laranjeiras."
+  },
+  {
+   "Empresa": "V360",
+   "Vaga": "Funcional de Sistemas - Estágio",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (encontros presenciais pontuais no RJ) — 30h semanais, 6h/dia com horário flexível entre 8h e 18h",
+   "Prazo": "Não informado (publicada em 09/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "CV_Leonardo_Silva_V360_Estagio_Funcional_Sistemas.pdf",
+   "Status": "A candidatar (manual) — triagem pela InHire; vaga remota de 30h semanais",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4499710046/",
+   "_motivo": "SI está entre os cursos aceitos, a janela de 1,5 a 2 anos para formar bate com jul/2028 e o trabalho é de analista funcional dos processos Req to Pay (compras e pagamento a fornecedores), muito parecido com o que você já faz na implantação de ERPs; SQL e gestão de projetos são diferenciais que você tem; o ponto fraco é pedir scripts e pequenas personalizações além do básico de programação."
+  },
+  {
+   "Empresa": "Bahia Asset Management",
+   "Vaga": "Estágio em Ciência de Dados",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Rio de Janeiro)",
+   "Prazo": "Não informado (publicada em 09/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_Bahia_Asset_Estagio_Ciencia_Dados.pdf",
+   "Status": "A candidatar (manual) — vaga presencial",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4499035858/",
+   "_motivo": "SI está entre os cursos aceitos, a formatura a partir de 2028.01 bate com jul/2028 e o inglês avançado exigido você tem, além de SQL e modelagem de dados; faltam R, Python e webscraping (diferenciais) e interesse comprovado em mercado de capitais, e a vaga já tem mais de 100 cliques."
+  },
+  {
+   "Empresa": "Preditiva Inteligência Artificial",
+   "Vaga": "Estágio em Desenvolvimento Back-end (Python & AI Agents)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto",
+   "Prazo": "Não informado (publicada em 08/12)",
+   "Chance (prévia)": "Baixa",
+   "Currículo gerado": "CV_Leonardo_Silva_Preditiva_Estagio_Desenvolvimento_Backend.pdf",
+   "Status": "A candidatar (manual) — Candidatura simplificada no LinkedIn; a triagem pergunta sobre experiência com Python",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4496836195/",
+   "_motivo": "Aceita SI, é remota e o grande diferencial é já usar agentes de IA para programar, como você fez com o Claude no jogo do Roblox; mas a vaga pede Python, FastAPI, PostgreSQL e Docker, e o anunciante exige mais de 1 ano de experiência com Python, que você não tem."
+  },
+  {
+   "Empresa": "Genial Investimentos (Genial Solar)",
+   "Vaga": "Estágio em Data Analytics & FP&A - Genial Solar",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Praia de Botafogo, Rio de Janeiro)",
+   "Prazo": "Não informado (publicada em 08/12)",
+   "Chance (prévia)": "Baixa",
+   "Currículo gerado": "CV_Leonardo_Silva_Genial_Estagio_Data_Analytics_FPA.pdf",
+   "Status": "A candidatar (manual) — haverá teste de Excel e VBA",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4499273738/",
+   "_motivo": "Aceita Ciência da Computação e áreas correlatas e valoriza dashboards, dados e agentes de IA, onde você tem Power BI, SQL e uso de IA; mas exige Excel avançado e VBA (com teste) e noções de FP&A e finanças corporativas, que você não tem, e Python é diferencial."
   }
  ]
 };
