@@ -587,6 +587,62 @@ window.DADOS = {
    "Currículo Utilizado": "CV_Leonardo_Silva_Genial_Estagio_Data_Analytics_FPA.pdf",
    "Link da Vaga": "https://www.linkedin.com/jobs/view/4499273738/",
    "_motivo": "Aceita Ciência da Computação e áreas correlatas e valoriza dashboards, dados e agentes de IA, onde você tem Power BI, SQL e uso de IA; mas exige Excel avançado e VBA (com teste) e noções de FP&A e finanças corporativas, que você não tem, e Python é diferencial."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Wilson Sons",
+   "Vaga": "Estagiário - Transformação Digital (Gestão de Projetos)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: Sim | VR/VA: n/i | Wellhub: n/i (cita plano de academias) | Odonto: n/i | Outros: telenutrição, telepsicologia, plataforma de cursos, clube de parcerias, canal SOS RH Saúde, descontos em viagens, vale-transporte ou transporte da empresa, cesta natalina",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "Empresa de operações portuárias e marítimas com 188 anos e cerca de 4 mil colaboradores; a vaga fala em inovação, fomento à cultura ágil e cuidado com o bem-estar, e o processo inclui testes de lógica e de conhecimento em IA.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Wilson_Sons_Estagio_Transformacao_Digital_Projetos.pdf",
+   "Link da Vaga": "https://wilsonsons.gupy.io/jobs/13014545",
+   "_motivo": "A vaga, na área de TI e Transformação Digital, pede ferramentas de IA (você usa ChatGPT e Claude), valoriza curso de metodologias ágeis (você tem o Métodos Ágeis de A a Z) e envolve KPIs de projetos e acompanhamento de compras e pagamentos, que você vê nos ERPs; o ponto de atenção é que os cursos citados são Eng. de Produção e Administração 'ou áreas afins' e há testes de lógica e de IA."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "BCG X (Boston Consulting Group)",
+   "Vaga": "[Banco de Talentos] Delivery AI Engineering Intern, Brazil - X Delivery",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro ou São Paulo)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Braço de tecnologia do BCG, com mais de 3.000 especialistas; a vaga destaca trabalho colaborativo com times de consultoria do mundo todo em projetos de IA, dados e software.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_BCG_X_Estagio_Delivery_AI_Engineering.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4466586930/",
+   "_motivo": "A janela de formatura pedida (dez/2027 a jul/2028) bate com a sua e você tem Java, JavaScript, SQL e inglês avançado, mas é um estágio de engenharia de dados e software que pede programação forte (Python é citado e não está no seu perfil), num banco de talentos muito disputado."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Nexans",
+   "Vaga": "Estagiário de T.I",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Pavuna, Rio de Janeiro) — o LinkedIn marca híbrido, mas a descrição diz 100% presencial",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Multinacional de cabos e energia; a vaga cita a visão de 'eletrificar o futuro', valorização da diversidade e uma cultura de confiança, colaboração e autonomia local.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Nexans_Estagio_TI.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4501549254/",
+   "_motivo": "Aceita graduação em TI a partir do 4º período e o foco em atendimento a usuários, chamados e documentação combina com seu suporte em ERPs, ITIL e redes; mas pede Windows, Microsoft 365, Active Directory e Azure, que não estão no seu perfil, é presencial na Pavuna (longe de Jacarepaguá) e o contrato de 23 meses passa da sua formatura em jul/2028."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Sousa & Couto",
+   "Vaga": "Estagiário(a) de TI",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Nova Iguaçu, RJ)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Baixa",
+   "Análise de Cultura": "A vaga fala em desenvolvimento de pessoas, inovação e aprendizado contínuo, com aprendizado ao lado de profissionais experientes.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Sousa_Couto_Estagio_TI.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4501076916/",
+   "_motivo": "Aceita Sistemas de Informação e o atendimento de chamados combina com seu suporte a usuários, ITIL e redes, mas o foco é manutenção de hardware (montagem, troca de peças, impressoras, formatação), que não está no seu perfil, e o estágio é presencial em Nova Iguaçu, longe de Jacarepaguá."
   }
  ],
  "triagem": [
@@ -1093,6 +1149,54 @@ window.DADOS = {
    "Status": "A candidatar (manual) — haverá teste de Excel e VBA",
    "Link da Vaga": "https://www.linkedin.com/jobs/view/4499273738/",
    "_motivo": "Aceita Ciência da Computação e áreas correlatas e valoriza dashboards, dados e agentes de IA, onde você tem Power BI, SQL e uso de IA; mas exige Excel avançado e VBA (com teste) e noções de FP&A e finanças corporativas, que você não tem, e Python é diferencial."
+  },
+  {
+   "Empresa": "Wilson Sons",
+   "Vaga": "Estagiário - Transformação Digital (Gestão de Projetos)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados",
+   "Prazo": "23/12/2026 (publicada em 10/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "CV_Leonardo_Silva_Wilson_Sons_Estagio_Transformacao_Digital_Projetos.pdf",
+   "Status": "A candidatar (manual) — inscrições até 23/12; processo com teste de lógica e teste de conhecimento em IA",
+   "Link da Vaga": "https://wilsonsons.gupy.io/jobs/13014545",
+   "_motivo": "A vaga, na área de TI e Transformação Digital, pede ferramentas de IA (você usa ChatGPT e Claude), valoriza curso de metodologias ágeis (você tem o Métodos Ágeis de A a Z) e envolve KPIs de projetos e acompanhamento de compras e pagamentos, que você vê nos ERPs; o ponto de atenção é que os cursos citados são Eng. de Produção e Administração 'ou áreas afins' e há testes de lógica e de IA."
+  },
+  {
+   "Empresa": "BCG X (Boston Consulting Group)",
+   "Vaga": "[Banco de Talentos] Delivery AI Engineering Intern, Brazil - X Delivery",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro ou São Paulo)",
+   "Prazo": "Não informado (publicada em 11/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_BCG_X_Estagio_Delivery_AI_Engineering.pdf",
+   "Status": "A candidatar (manual) — banco de talentos; vaga em inglês",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4466586930/",
+   "_motivo": "A janela de formatura pedida (dez/2027 a jul/2028) bate com a sua e você tem Java, JavaScript, SQL e inglês avançado, mas é um estágio de engenharia de dados e software que pede programação forte (Python é citado e não está no seu perfil), num banco de talentos muito disputado."
+  },
+  {
+   "Empresa": "Nexans",
+   "Vaga": "Estagiário de T.I",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Pavuna, Rio de Janeiro) — o LinkedIn marca híbrido, mas a descrição diz 100% presencial",
+   "Prazo": "Não informado (publicada em 12/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_Nexans_Estagio_TI.pdf",
+   "Status": "A candidatar (manual) — contrato de 23 meses, 100% presencial na Pavuna",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4501549254/",
+   "_motivo": "Aceita graduação em TI a partir do 4º período e o foco em atendimento a usuários, chamados e documentação combina com seu suporte em ERPs, ITIL e redes; mas pede Windows, Microsoft 365, Active Directory e Azure, que não estão no seu perfil, é presencial na Pavuna (longe de Jacarepaguá) e o contrato de 23 meses passa da sua formatura em jul/2028."
+  },
+  {
+   "Empresa": "Sousa & Couto",
+   "Vaga": "Estagiário(a) de TI",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Nova Iguaçu, RJ)",
+   "Prazo": "Não informado (publicada em 10/12)",
+   "Chance (prévia)": "Baixa",
+   "Currículo gerado": "CV_Leonardo_Silva_Sousa_Couto_Estagio_TI.pdf",
+   "Status": "A candidatar (manual) — vaga presencial em Nova Iguaçu",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4501076916/",
+   "_motivo": "Aceita Sistemas de Informação e o atendimento de chamados combina com seu suporte a usuários, ITIL e redes, mas o foco é manutenção de hardware (montagem, troca de peças, impressoras, formatação), que não está no seu perfil, e o estágio é presencial em Nova Iguaçu, longe de Jacarepaguá."
   }
  ]
 };
