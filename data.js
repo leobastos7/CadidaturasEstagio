@@ -643,6 +643,76 @@ window.DADOS = {
    "Currículo Utilizado": "CV_Leonardo_Silva_Sousa_Couto_Estagio_TI.pdf",
    "Link da Vaga": "https://www.linkedin.com/jobs/view/4501076916/",
    "_motivo": "Aceita Sistemas de Informação e o atendimento de chamados combina com seu suporte a usuários, ITIL e redes, mas o foco é manutenção de hardware (montagem, troca de peças, impressoras, formatação), que não está no seu perfil, e o estágio é presencial em Nova Iguaçu, longe de Jacarepaguá."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Petros – Fundação Petrobras de Seguridade Social",
+   "Vaga": "Estágio no Setor de Desenvolvimento Web",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "2º maior fundo de pensão do país (mais de 132 mil participantes); cita como valores integridade, credibilidade, respeito às pessoas e à diversidade, inovação e transparência, incentiva candidaturas de mulheres e a vaga é aberta a PcD.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Petros_Estagio_Desenvolvimento_Web.pdf",
+   "Link da Vaga": "https://petros.gupy.io/jobs/13037536",
+   "_motivo": "Sistemas de Informação é um dos cursos preferidos e você tem Java, HTML/CSS/JavaScript, SQL, Kanban, análise de requisitos e testes e homologação da Fluxo In; faltam Git, APIs REST e Azure DevOps (pedidos em nível básico), e PowerPoint/Word não aparecem no seu perfil."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Petros – Fundação Petrobras de Seguridade Social",
+   "Vaga": "Estágio no Setor de Desenvolvimento, Dados e Portfólio de TI (nova abertura, dez/2026)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Alta",
+   "Análise de Cultura": "2º maior fundo de pensão do país (mais de 132 mil participantes); cita como valores integridade, credibilidade, respeito às pessoas e à diversidade, inovação e transparência, incentiva candidaturas de mulheres e a vaga é aberta a PcD.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Petros_Estagio_Desenvolvimento_Dados_Portfolio_TI.pdf",
+   "Link da Vaga": "https://petros.gupy.io/jobs/13037673",
+   "_motivo": "É uma nova abertura (publicada em 15/12, outro link) do mesmo setor da vaga a que você se candidatou em 18/11; SI é curso preferido e o CV cobre banco de dados, SQL, lógica de programação, metodologias ágeis, painéis em Power BI e suporte a usuários, sem requisito que você não tenha."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "OceanPact Serviços Marítimos",
+   "Vaga": "Estagiário(a) de Dados e Analytics - Rio de Janeiro/RJ",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Glória, Rio de Janeiro) — 6 horas por dia",
+   "Salário / Bolsa-auxílio": "Não informado (\"compatível com o mercado\")",
+   "Benefícios": "Plano de Saúde: Sim | VR/VA: Sim (VR e/ou VA) | Wellhub: Sim (Gympass e TotalPass) | Odonto: Sim | Outros: vale-transporte",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Empresa brasileira de serviços marítimos (meio ambiente, engenharia e logística offshore), com 1.001 a 5.000 funcionários; a vaga diz que a área de Análise de Dados está em consolidação e busca perfil analítico e curioso para aprender na prática.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_OceanPact_Estagio_Dados_Analytics.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4502181210/",
+   "_motivo": "SI está entre os cursos aceitos e você tem Power BI, lógica de programação, tratamento de dados e SQL (desejável); mas Excel avançado é obrigatório e não está no seu perfil, Python, Power Query e Power Automate (desejáveis) também faltam, e o estágio é 100% presencial na Glória."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Grupo Trigo",
+   "Vaga": "Estágio em Performance de E-commerce (Inteligência de Performance)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados; manhã e tarde",
+   "Salário / Bolsa-auxílio": "R$ 1.500",
+   "Benefícios": "Plano de Saúde: Sim (Amil) | VR/VA: Sim (R$ 42,20/dia) | Wellhub: Sim (Gympass) | Odonto: n/i | Outros: vale-transporte, auxílio farmácia OMNI, convênio com faculdades e cursos de idiomas, PLR, trilha de carreira",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Holding de restaurantes (Spoleto, China in Box, Gendai, Koni, entre outras) que se descreve com ambiente descontraído, foco em inovação e crescimento acelerado; oferece programa de estágio com trilha de carreira e PLR.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Grupo_Trigo_Estagio_Performance_Ecommerce.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4500785912/",
+   "_motivo": "A vaga é de análise de dados (dashboards, indicadores e investigação de variações), que combina com seu Power BI, SQL e tratamento de dados, e pede no mínimo 1 ano e 6 meses de estágio, o que a formatura em jul/2028 permite; mas SI não aparece na lista de cursos (só \"áreas correlatas\") e Excel/Google Planilhas não está no seu perfil."
+  },
+  {
+   "Data da Candidatura": "Pendente (não enviada)",
+   "Empresa": "Motorola Solutions",
+   "Vaga": "2026 Brazil Internship Program - Ecosystem Ops",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (Brasil)",
+   "Salário / Bolsa-auxílio": "Não informado",
+   "Benefícios": "Plano de Saúde: n/i | VR/VA: n/i | Wellhub: n/i | Odonto: n/i | Outros: n/i",
+   "Chance de ser chamado": "Média",
+   "Análise de Cultura": "Multinacional de tecnologia para segurança pública; diz ter cultura 'people-first' e incentiva a candidatura mesmo de quem não cumpre todos os requisitos.",
+   "Currículo Utilizado": "CV_Leonardo_Silva_Motorola_Estagio_Ecosystem_Ops.pdf",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4503210988/",
+   "_motivo": "Vaga remota para estudantes de TI e você tem Java, SQL, NoSQL, inglês avançado e experiência com migração de dados (próxima do ETL do time); mas o dia a dia usa C#/.NET, APIs REST/SOAP, microsserviços e Kubernetes, fora do seu perfil, a descrição é em inglês e a concorrência é nacional (mais de 100 cliques)."
   }
  ],
  "triagem": [
@@ -1197,6 +1267,66 @@ window.DADOS = {
    "Status": "A candidatar (manual) — vaga presencial em Nova Iguaçu",
    "Link da Vaga": "https://www.linkedin.com/jobs/view/4501076916/",
    "_motivo": "Aceita Sistemas de Informação e o atendimento de chamados combina com seu suporte a usuários, ITIL e redes, mas o foco é manutenção de hardware (montagem, troca de peças, impressoras, formatação), que não está no seu perfil, e o estágio é presencial em Nova Iguaçu, longe de Jacarepaguá."
+  },
+  {
+   "Empresa": "Petros – Fundação Petrobras de Seguridade Social",
+   "Vaga": "Estágio no Setor de Desenvolvimento Web",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados",
+   "Prazo": "04/01/2027 (inscrições abertas até essa data; publicada em 15/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "CV_Leonardo_Silva_Petros_Estagio_Desenvolvimento_Web.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://petros.gupy.io/jobs/13037536",
+   "_motivo": "Sistemas de Informação é um dos cursos preferidos e você tem Java, HTML/CSS/JavaScript, SQL, Kanban, análise de requisitos e testes e homologação da Fluxo In; faltam Git, APIs REST e Azure DevOps (pedidos em nível básico), e PowerPoint/Word não aparecem no seu perfil."
+  },
+  {
+   "Empresa": "Petros – Fundação Petrobras de Seguridade Social",
+   "Vaga": "Estágio no Setor de Desenvolvimento, Dados e Portfólio de TI (nova abertura, dez/2026)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados",
+   "Prazo": "04/01/2027 (inscrições abertas até essa data; publicada em 15/12)",
+   "Chance (prévia)": "Alta",
+   "Currículo gerado": "CV_Leonardo_Silva_Petros_Estagio_Desenvolvimento_Dados_Portfolio_TI.pdf",
+   "Status": "A candidatar (manual) — nova abertura; você já se candidatou à anterior em 18/11",
+   "Link da Vaga": "https://petros.gupy.io/jobs/13037673",
+   "_motivo": "É uma nova abertura (publicada em 15/12, outro link) do mesmo setor da vaga a que você se candidatou em 18/11; SI é curso preferido e o CV cobre banco de dados, SQL, lógica de programação, metodologias ágeis, painéis em Power BI e suporte a usuários, sem requisito que você não tenha."
+  },
+  {
+   "Empresa": "OceanPact Serviços Marítimos",
+   "Vaga": "Estagiário(a) de Dados e Analytics - Rio de Janeiro/RJ",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Presencial (Glória, Rio de Janeiro) — 6 horas por dia",
+   "Prazo": "Não informado (publicada em 15/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_OceanPact_Estagio_Dados_Analytics.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4502181210/",
+   "_motivo": "SI está entre os cursos aceitos e você tem Power BI, lógica de programação, tratamento de dados e SQL (desejável); mas Excel avançado é obrigatório e não está no seu perfil, Python, Power Query e Power Automate (desejáveis) também faltam, e o estágio é 100% presencial na Glória."
+  },
+  {
+   "Empresa": "Grupo Trigo",
+   "Vaga": "Estágio em Performance de E-commerce (Inteligência de Performance)",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "Híbrido (Rio de Janeiro) — dias não informados; manhã e tarde",
+   "Prazo": "Não informado (publicada em 15/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_Grupo_Trigo_Estagio_Performance_Ecommerce.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4500785912/",
+   "_motivo": "A vaga é de análise de dados (dashboards, indicadores e investigação de variações), que combina com seu Power BI, SQL e tratamento de dados, e pede no mínimo 1 ano e 6 meses de estágio, o que a formatura em jul/2028 permite; mas SI não aparece na lista de cursos (só \"áreas correlatas\") e Excel/Google Planilhas não está no seu perfil."
+  },
+  {
+   "Empresa": "Motorola Solutions",
+   "Vaga": "2026 Brazil Internship Program - Ecosystem Ops",
+   "Tipo": "Estágio",
+   "Modelo de Trabalho": "100% remoto (Brasil)",
+   "Prazo": "Não informado (publicada em 16/12)",
+   "Chance (prévia)": "Média",
+   "Currículo gerado": "CV_Leonardo_Silva_Motorola_Estagio_Ecosystem_Ops.pdf",
+   "Status": "A candidatar (manual)",
+   "Link da Vaga": "https://www.linkedin.com/jobs/view/4503210988/",
+   "_motivo": "Vaga remota para estudantes de TI e você tem Java, SQL, NoSQL, inglês avançado e experiência com migração de dados (próxima do ETL do time); mas o dia a dia usa C#/.NET, APIs REST/SOAP, microsserviços e Kubernetes, fora do seu perfil, a descrição é em inglês e a concorrência é nacional (mais de 100 cliques)."
   }
  ]
 };
