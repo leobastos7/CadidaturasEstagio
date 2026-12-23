@@ -524,7 +524,7 @@ function lista() {
         <div class="titulo"><div class="emp">${esc(i.Empresa)}</div><div class="vaga">${esc(i.Vaga)}</div></div>
         <span class="chance ${CLASSE[i.chance] || ""}">${esc(i.chance)}</span>
         <span class="meta"><span class="modelo">${esc(i["Modelo de Trabalho"])}</span><span class="bolsa">${esc(i["Salário / Bolsa-auxílio"])}</span></span>
-        <div class="estado">${i.cvArq ? `<button type="button" class="cv so-admin" data-cv="${esc(i.cvArq)}" title="${esc(i.cvArq)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Currículo</button>` : ""}${i.naPlanilha ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}</span>`
+        <div class="estado">${i.cvArq ? `<button type="button" class="cv so-admin" data-cv="${esc(i.cvArq)}" title="${esc(i.cvArq)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Baixar currículo</button>` : ""}${i.naPlanilha ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}</span>`
           : i.marcada ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}<button type="button" data-desfazer>desfazer</button></span>`
           : `<button type="button" class="marcar" data-marcar>Marcar enviada</button>`}</div>
       </div>
@@ -562,7 +562,6 @@ const REPO_CV = "leobastos7/CadidaturasEstagio-curriculos";
 async function abrirCurriculo(btn) {
   if (!token()) return;
   const arq = btn.dataset.cv;
-  const janela = window.open("", "_blank");
   btn.setAttribute("aria-busy", "true");
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO_CV}/contents/${encodeURIComponent(arq)}`,
@@ -570,12 +569,13 @@ async function abrirCurriculo(btn) {
     if (r.status === 404) throw new Error(r.headers.get("x-accepted-github-permissions") ? "token sem acesso ao repositório de currículos" : "currículo ainda não foi gerado");
     if (r.status === 401 || r.status === 403) throw new Error("token sem acesso ao repositório de currículos");
     if (!r.ok) throw new Error("erro " + r.status);
-    const url = URL.createObjectURL(new Blob([await r.blob()], {type: "application/pdf"}));
-    if (janela) janela.location = url;
-    else { const a = document.createElement("a"); a.href = url; a.download = arq; a.click(); }
+    // baixa com o nome padronizado (CV_Leonardo_Silva_Empresa_Cargo.pdf), pronto para anexar na candidatura
+    const url = URL.createObjectURL(new File([await r.blob()], arq, {type: "application/pdf"}));
+    const a = document.createElement("a"); a.href = url; a.download = arq;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
+    setSync("Currículo baixado: " + arq);
   } catch (e) {
-    if (janela) janela.close();
     setSync("Currículo: " + e.message, "erro");
   } finally { btn.removeAttribute("aria-busy"); }
 }
