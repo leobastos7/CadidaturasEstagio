@@ -96,7 +96,7 @@ button{font:inherit;color:inherit}
 .seletor{display:inline-flex;background:var(--painel-2);border:1px solid var(--linha);border-radius:11px;padding:3px;position:relative}
 .seletor button{position:relative;z-index:1;border:0;background:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--tinta-2);transition:color .25s;white-space:nowrap}
 .seletor button[aria-pressed="true"]{color:var(--tinta)}
-.seletor .pilula{position:absolute;z-index:0;top:3px;bottom:3px;border-radius:8px;background:var(--painel);box-shadow:var(--sombra);transition:left .35s var(--curva),width .35s var(--curva)}
+.seletor .pilula{position:absolute;z-index:0;top:3px;bottom:3px;border-radius:8px;background:var(--painel);box-shadow:var(--sombra);transition:left .35s var(--curva),width .35s var(--curva),top .35s var(--curva)}
 .seletor.vertical{display:flex;flex-direction:column;width:100%}
 .seletor.vertical button{text-align:left;display:flex;justify-content:space-between}
 .seletor.vertical .pilula{left:3px;right:3px;bottom:auto;transition:top .35s var(--curva),height .35s var(--curva)}
@@ -142,6 +142,10 @@ button{font:inherit;color:inherit}
 .marcar:active{transform:scale(.96)}
 .selo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--enviada);background:var(--enviada-bg);border-radius:10px;padding:7px 10px;white-space:nowrap}
 .selo button{border:0;background:none;color:inherit;opacity:.75;cursor:pointer;padding:0 0 0 4px;font-size:13px;text-decoration:underline}
+.rejeitar{border:0;background:none;color:var(--tinta-2);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.rejeitar:hover{color:var(--baixa)}
+.selo.rej{color:var(--baixa);background:var(--baixa-bg)}
+.linha-vaga.rejeitada .emp,.linha-vaga.rejeitada .vaga{opacity:.7}
 .pulso{animation:pulso .5s var(--curva)}
 @keyframes pulso{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:none}}
 .detalhe{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--curva)}
@@ -202,8 +206,8 @@ dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex
   .ind .v{font-size:24px}
   .ind .r{font-size:12px}
   .filtros-movel{display:block}
-  .filtros-movel .seletor{display:flex;width:100%}
-  .filtros-movel .seletor button{flex:1}
+  .filtros-movel .seletor{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .filtros-movel .seletor button{text-align:center}
   .cols{display:none}
   .linha-vaga .resumo{grid-template-columns:1fr auto;grid-template-areas:"t c" "m m" "e e";gap:8px 10px;padding:14px 16px}
   .linha-vaga .titulo{grid-area:t}
@@ -367,13 +371,16 @@ const itens = D.candidaturas.map((c, idx) => {
           cvArq: ((c["Currículo Utilizado"] || t["Currículo gerado"] || "").match(/CV_[\w.-]+?\.pdf/) || [""])[0]};
 });
 let marcas = {};
+let rejeitadas = {};
+try { rejeitadas = JSON.parse(ls.get("naoAceitas") || "{}"); } catch (e) {}
 try { marcas = JSON.parse(ls.get("enviadas") || "{}"); } catch (e) {}
-const salvarLocal = () => ls.set("enviadas", JSON.stringify(marcas));
+const salvarLocal = () => { ls.set("enviadas", JSON.stringify(marcas)); ls.set("naoAceitas", JSON.stringify(rejeitadas)); };
 function atualizarStatus() {
   itens.forEach(i => {
     i.marcada = !i.naPlanilha && !!marcas[i.id];
     i.enviada = i.naPlanilha || i.marcada;
     i.dataEnvio = i.naPlanilha ? i["Data da Candidatura"] : (marcas[i.id] || "");
+    i.rejeitada = !!rejeitadas[i.id]; i.dataRej = rejeitadas[i.id] || "";
   });
 }
 atualizarStatus();
@@ -389,23 +396,24 @@ const b64dec = t => decodeURIComponent(escape(atob(t.replace(/\n/g, ""))));
 function setSync(txt, est = "ok") {
   document.querySelectorAll(".sync").forEach(s => { s.dataset.estado = est; s.querySelector(".txt").textContent = txt; });
 }
-async function lerRemoto() {
+const API_REJ = `https://api.github.com/repos/${REPO}/contents/nao_aceitas.json`;
+async function lerRemoto(url = API) {
   const h = {Accept: "application/vnd.github+json"};
   if (token()) h.Authorization = "Bearer " + token();
-  const r = await fetch(API + "?t=" + Date.now(), {headers: h, cache: "no-store"});
+  const r = await fetch(url + "?t=" + Date.now(), {headers: h, cache: "no-store"});
   if (r.status === 404) return {dados: {}, sha: null};
   if (!r.ok) throw new Error("leitura " + r.status);
   const j = await r.json();
   return {dados: JSON.parse(b64dec(j.content) || "{}"), sha: j.sha};
 }
-async function gravarRemoto(alterar, tentativa = 0) {
-  const {dados, sha} = await lerRemoto();
+async function gravarRemoto(alterar, tentativa = 0, url = API, msg = "Atualiza vagas enviadas (pelo site)") {
+  const {dados, sha} = await lerRemoto(url);
   alterar(dados);
-  const corpo = {message: "Atualiza vagas enviadas (pelo site)", content: b64enc(JSON.stringify(dados, null, 1) + "\n")};
+  const corpo = {message: msg, content: b64enc(JSON.stringify(dados, null, 1) + "\n")};
   if (sha) corpo.sha = sha;
-  const r = await fetch(API, {method: "PUT", headers: {Accept: "application/vnd.github+json", Authorization: "Bearer " + token(),
+  const r = await fetch(url, {method: "PUT", headers: {Accept: "application/vnd.github+json", Authorization: "Bearer " + token(),
     "Content-Type": "application/json"}, body: JSON.stringify(corpo)});
-  if ((r.status === 409 || r.status === 422) && tentativa < 2) return gravarRemoto(alterar, tentativa + 1);
+  if ((r.status === 409 || r.status === 422) && tentativa < 2) return gravarRemoto(alterar, tentativa + 1, url, msg);
   if (r.status === 401 || r.status === 403) throw new Error("token sem permissão");
   if (!r.ok) throw new Error("gravação " + r.status);
   return dados;
@@ -417,6 +425,10 @@ async function sincronizar() {
     const soLocal = Object.keys(marcas).filter(k => !(k in dados));
     if (token() && soLocal.length) dados = await gravarRemoto(d => soLocal.forEach(k => { d[k] = marcas[k]; }));
     marcas = dados;
+    let rej = (await lerRemoto(API_REJ)).dados;
+    const rejLocal = Object.keys(rejeitadas).filter(k => !(k in rej));
+    if (token() && rejLocal.length) rej = await gravarRemoto(d => rejLocal.forEach(k => { d[k] = rejeitadas[k]; }), 0, API_REJ, "Atualiza vagas não aceitas (pelo site)");
+    rejeitadas = rej;
     salvarLocal(); atualizarStatus(); ordenar(); tudo();
     token() ? setSync("Admin: sincronizado com o GitHub") : setSync("Modo visitante: só visualização", "parado");
   } catch (e) { setSync("Sem conexão com o GitHub", "erro"); }
@@ -432,9 +444,11 @@ aplicarModo();
 
 /* ---------- Estado dos filtros ---------- */
 const estado = {chance: "Todas", status: "Todas", busca: ""};
-try { const f = JSON.parse(ls.get("filtros") || "{}"); if (ORDEM[f.chance] != null) estado.chance = f.chance; if (["Pendentes", "Enviadas"].includes(f.status)) estado.status = f.status; } catch (e) {}
+try { const f = JSON.parse(ls.get("filtros") || "{}"); if (ORDEM[f.chance] != null) estado.chance = f.chance; if (["Pendentes", "Enviadas", "Não aceitas"].includes(f.status)) estado.status = f.status; } catch (e) {}
 const salvarFiltros = () => ls.set("filtros", JSON.stringify({chance: estado.chance, status: estado.status}));
-const conta = f => itens.filter(f).length;
+const conta = f => itens.filter(i => !i.rejeitada && f(i)).length;
+const ativos = () => conta(() => true);
+const contaRej = () => itens.filter(i => i.rejeitada).length;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const norm = s => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 const hoje = () => new Date().toLocaleDateString("pt-BR");
@@ -468,7 +482,7 @@ function funil() {
 
 /* ---------- Indicadores ---------- */
 function indicadores() {
-  const env = conta(i => i.enviada), pend = itens.length - env, altaPend = conta(i => !i.enviada && i.chance === "Alta");
+  const env = conta(i => i.enviada), pend = ativos() - env, altaPend = conta(i => !i.enviada && i.chance === "Alta");
   const zero = new Date(); zero.setHours(0, 0, 0, 0);
   const comPrazo = itens.filter(i => i.prazoData && !i.enviada).sort((a, b) => a.prazoData - b.prazoData);
   const linhaPrazo = i => {
@@ -481,12 +495,12 @@ function indicadores() {
     <div class="ind"><div class="v">${env}</div><div class="r">candidaturas enviadas</div></div>
     <div class="ind"><div class="v">${altaPend}</div><div class="r">de chance alta esperando você</div></div>
     <div class="ind prazos"><h3>Prazos das pendentes</h3>${comPrazo.length ? `<ul>${comPrazo.slice(0, 3).map(linhaPrazo).join("")}</ul>` : '<div class="r">Nenhuma pendente com prazo informado.</div>'}</div>`;
-  document.getElementById("subtitulo").textContent = `${itens.length} vagas mapeadas, ${env} enviadas e ${pend} pendentes`;
+  document.getElementById("subtitulo").textContent = `${ativos()} vagas mapeadas, ${env} enviadas e ${pend} pendentes` + (contaRej() ? `, ${contaRej()} ${contaRej() === 1 ? "não aceita" : "não aceitas"} no histórico` : "");
 }
 
 /* ---------- Seletor de situação ---------- */
 function seletor(el, vertical) {
-  const ops = [["Todas", itens.length], ["Pendentes", conta(i => !i.enviada)], ["Enviadas", conta(i => i.enviada)]];
+  const ops = [["Todas", ativos()], ["Pendentes", conta(i => !i.enviada)], ["Enviadas", conta(i => i.enviada)], ["Não aceitas", contaRej()]];
   if (!el.children.length) {
     el.innerHTML = '<span class="pilula"></span>' + ops.map(([v]) => `<button type="button" data-v="${v}">${v}<span class="contador"></span></button>`).join("");
     el.querySelectorAll("button").forEach(b => b.onclick = () => filtrar("status", b.dataset.v));
@@ -500,7 +514,7 @@ function seletor(el, vertical) {
     const ativo = el.querySelector('[aria-pressed="true"]'), p = el.querySelector(".pilula");
     if (!ativo || !ativo.offsetParent) return;
     if (vertical) { p.style.top = ativo.offsetTop + "px"; p.style.height = ativo.offsetHeight + "px"; }
-    else { p.style.left = ativo.offsetLeft + "px"; p.style.width = ativo.offsetWidth + "px"; }
+    else { p.style.left = ativo.offsetLeft + "px"; p.style.width = ativo.offsetWidth + "px"; p.style.top = ativo.offsetTop + "px"; p.style.height = ativo.offsetHeight + "px"; p.style.bottom = "auto"; }
   });
 }
 
@@ -510,7 +524,7 @@ function lista() {
   const q = norm(estado.busca);
   const vis = itens.filter(i =>
     (estado.chance === "Todas" || i.chance === estado.chance) &&
-    (estado.status === "Todas" || (estado.status === "Enviadas") === i.enviada) &&
+    (estado.status === "Não aceitas" ? i.rejeitada : !i.rejeitada && (estado.status === "Todas" || (estado.status === "Enviadas") === i.enviada)) &&
     (!q || norm(JSON.stringify(i)).includes(q)));
   const filtrado = estado.chance !== "Todas" || estado.status !== "Todas" || q;
   document.getElementById("limpar").hidden = !filtrado;
@@ -519,14 +533,15 @@ function lista() {
   if (!vis.length) { el.innerHTML = '<div class="vazio">Nenhuma vaga com esses filtros. Escolha outra chance ou limpe a busca.</div>'; return; }
   const campo = (r, v, largo) => v ? `<div class="${largo ? "largo" : ""}"><dt>${r}</dt><dd>${esc(v)}</dd></div>` : "";
   el.innerHTML = vis.map(i => `
-    <article class="linha-vaga ${abertas.has(i.id) ? "aberta" : ""}" style="--vt:v${i.idx}" data-id="${esc(i.id)}">
+    <article class="linha-vaga ${abertas.has(i.id) ? "aberta" : ""} ${i.rejeitada ? "rejeitada" : ""}" style="--vt:v${i.idx}" data-id="${esc(i.id)}">
       <div class="resumo" role="button" tabindex="0" aria-expanded="${abertas.has(i.id)}">
         <div class="titulo"><div class="emp">${esc(i.Empresa)}</div><div class="vaga">${esc(i.Vaga)}</div></div>
         <span class="chance ${CLASSE[i.chance] || ""}">${esc(i.chance)}</span>
         <span class="meta"><span class="modelo">${esc(i["Modelo de Trabalho"])}</span><span class="bolsa">${esc(i["Salário / Bolsa-auxílio"])}</span></span>
-        <div class="estado">${i.cvArq ? `<button type="button" class="cv so-admin" data-cv="${esc(i.cvArq)}" title="${esc(i.cvArq)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Baixar currículo</button>` : ""}${i.naPlanilha ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}</span>`
+        <div class="estado">${i.cvArq ? `<button type="button" class="cv so-admin" data-cv="${esc(i.cvArq)}" title="${esc(i.cvArq)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Baixar currículo</button>` : ""}${i.rejeitada ? `<span class="selo rej">Não aceita em ${esc(i.dataRej)}<button type="button" class="so-admin" data-desrejeitar>desfazer</button></span>`
+          : i.naPlanilha ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}</span>`
           : i.marcada ? `<span class="selo">Enviada em ${esc(i.dataEnvio)}<button type="button" data-desfazer>desfazer</button></span>`
-          : `<button type="button" class="marcar" data-marcar>Marcar enviada</button>`}</div>
+          : `<button type="button" class="marcar" data-marcar>Marcar enviada</button>`}${i.enviada && !i.rejeitada ? `<button type="button" class="rejeitar so-admin" data-rejeitar>Não fui aceito</button>` : ""}</div>
       </div>
       <div class="detalhe"><div><dl>
         ${campo("Por que essa chance", i._motivo, true)}
@@ -542,6 +557,7 @@ function lista() {
 document.getElementById("lista").addEventListener("click", e => {
   const art = e.target.closest(".linha-vaga"); if (!art) return;
   if (e.target.closest("[data-marcar],[data-desfazer]")) { e.stopPropagation(); return marcar(art.dataset.id); }
+  if (e.target.closest("[data-rejeitar],[data-desrejeitar]")) { e.stopPropagation(); return rejeitar(art.dataset.id); }
   const bcv = e.target.closest("[data-cv]");
   if (bcv) { e.stopPropagation(); return abrirCurriculo(bcv); }
   if (e.target.closest(".resumo")) alternar(art);
@@ -594,6 +610,17 @@ function marcar(id) {
   setSync("Salvando no GitHub", "ocupado");
   gravarRemoto(d => { if (data) d[id] = data; else delete d[id]; })
     .then(d => { marcas = d; salvarLocal(); atualizarStatus(); tudo();
+      setSync("Salvo no GitHub às " + new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})); })
+    .catch(e => setSync("Erro ao salvar: " + e.message, "erro"));
+}
+function rejeitar(id) {
+  if (!token()) return;
+  const data = rejeitadas[id] ? null : hoje();
+  if (data) rejeitadas[id] = data; else delete rejeitadas[id];
+  salvarLocal(); atualizarStatus(); comTransicao(() => { ordenar(); tudo(); });
+  setSync(data ? "Movida para Não aceitas. Salvando no GitHub" : "Vaga restaurada. Salvando no GitHub", "ocupado");
+  gravarRemoto(d => { if (data) d[id] = data; else delete d[id]; }, 0, API_REJ, "Atualiza vagas não aceitas (pelo site)")
+    .then(d => { rejeitadas = d; salvarLocal(); atualizarStatus(); tudo();
       setSync("Salvo no GitHub às " + new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})); })
     .catch(e => setSync("Erro ao salvar: " + e.message, "erro"));
 }
